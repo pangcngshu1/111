@@ -13,7 +13,7 @@
     isUnifiedPlanSupported:${this.isUnifiedPlanSupported()}`}constructor(){this.isIOS="undefined"!=typeof navigator&&["iPad","iPhone","iPod"].includes(navigator.platform),this.supportedBrowsers=["firefox","chrome","safari"],this.minFirefoxVersion=59,this.minChromeVersion=72,this.minSafariVersion=605}},el=e=>!e||/^[A-Za-z0-9]+(?:[ _-][A-Za-z0-9]+)*$/.test(e),eh=()=>Math.random().toString(36).slice(2),eu={iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:["turn:eu-0.turn.peerjs.com:3478","turn:us-0.turn.peerjs.com:3478"],username:"peerjs",credential:"peerjsp"}],sdpSemantics:"unified-plan"},ef=new class extends n{noop(){}blobToArrayBuffer(e,t){let n=new FileReader;return n.onload=function(e){e.target&&t(e.target.result)},n.readAsArrayBuffer(e),n}binaryStringToArrayBuffer(e){let t=new Uint8Array(e.length);for(let n=0;n<e.length;n++)t[n]=255&e.charCodeAt(n);return t.buffer}isSecure(){return"https:"===location.protocol}constructor(...e){super(...e),this.CLOUD_HOST="0.peerjs.com",this.CLOUD_PORT=443,this.chunkedBrowsers={Chrome:1,chrome:1},this.defaultConfig=eu,this.browser=ed.getBrowser(),this.browserVersion=ed.getVersion(),this.pack=s,this.unpack=i,this.supports=function(){let e,t={browser:ed.isBrowserSupported(),webRTC:ed.isWebRTCSupported(),audioVideo:!1,data:!1,binaryBlob:!1,reliable:!1};if(!t.webRTC)return t;try{let n;e=new RTCPeerConnection(eu),t.audioVideo=!0;try{n=e.createDataChannel("_PEERJSTEST",{ordered:!0}),t.data=!0,t.reliable=!!n.ordered;try{n.binaryType="blob",t.binaryBlob=!ed.isIOS}catch(e){}}catch(e){}finally{n&&n.close()}}catch(e){}finally{e&&e.close()}return t}(),this.validateId=el,this.randomToken=eh}};"use strict";var em=new class{get logLevel(){return this._logLevel}set logLevel(e){this._logLevel=e}log(...e){this._logLevel>=3&&this._print(3,...e)}warn(...e){this._logLevel>=2&&this._print(2,...e)}error(...e){this._logLevel>=1&&this._print(1,...e)}setLogFunction(e){this._print=e}_print(e,...t){let n=["PeerJS: ",...t];for(let e in n)n[e]instanceof Error&&(n[e]="("+n[e].name+") "+n[e].message);e>=3?console.log(...n):e>=2?console.warn("WARNING",...n):e>=1&&console.error("ERROR",...n)}constructor(){this._logLevel=0}},e_={},eg=Object.prototype.hasOwnProperty,ey="~";function eC(){}function ev(e,t,n){this.fn=e,this.context=t,this.once=n||!1}function eb(e,t,n,r,i){if("function"!=typeof n)throw TypeError("The listener must be a function");var s=new ev(n,r||e,i),o=ey?ey+t:t;return e._events[o]?e._events[o].fn?e._events[o]=[e._events[o],s]:e._events[o].push(s):(e._events[o]=s,e._eventsCount++),e}function eT(e,t){0==--e._eventsCount?e._events=new eC:delete e._events[t]}function eS(){this._events=new eC,this._eventsCount=0}Object.create&&(eC.prototype=Object.create(null),new eC().__proto__||(ey=!1)),eS.prototype.eventNames=function(){var e,t,n=[];if(0===this._eventsCount)return n;for(t in e=this._events)eg.call(e,t)&&n.push(ey?t.slice(1):t);return Object.getOwnPropertySymbols?n.concat(Object.getOwnPropertySymbols(e)):n},eS.prototype.listeners=function(e){var t=ey?ey+e:e,n=this._events[t];if(!n)return[];if(n.fn)return[n.fn];for(var r=0,i=n.length,s=Array(i);r<i;r++)s[r]=n[r].fn;return s},eS.prototype.listenerCount=function(e){var t=ey?ey+e:e,n=this._events[t];return n?n.fn?1:n.length:0},eS.prototype.emit=function(e,t,n,r,i,s){var o=ey?ey+e:e;if(!this._events[o])return!1;var a,c,p=this._events[o],d=arguments.length;if(p.fn){switch(p.once&&this.removeListener(e,p.fn,void 0,!0),d){case 1:return p.fn.call(p.context),!0;case 2:return p.fn.call(p.context,t),!0;case 3:return p.fn.call(p.context,t,n),!0;case 4:return p.fn.call(p.context,t,n,r),!0;case 5:return p.fn.call(p.context,t,n,r,i),!0;case 6:return p.fn.call(p.context,t,n,r,i,s),!0}for(c=1,a=Array(d-1);c<d;c++)a[c-1]=arguments[c];p.fn.apply(p.context,a)}else{var l,h=p.length;for(c=0;c<h;c++)switch(p[c].once&&this.removeListener(e,p[c].fn,void 0,!0),d){case 1:p[c].fn.call(p[c].context);break;case 2:p[c].fn.call(p[c].context,t);break;case 3:p[c].fn.call(p[c].context,t,n);break;case 4:p[c].fn.call(p[c].context,t,n,r);break;default:if(!a)for(l=1,a=Array(d-1);l<d;l++)a[l-1]=arguments[l];p[c].fn.apply(p[c].context,a)}}return!0},eS.prototype.on=function(e,t,n){return eb(this,e,t,n,!1)},eS.prototype.once=function(e,t,n){return eb(this,e,t,n,!0)},eS.prototype.removeListener=function(e,t,n,r){var i=ey?ey+e:e;if(!this._events[i])return this;if(!t)return eT(this,i),this;var s=this._events[i];if(s.fn)s.fn!==t||r&&!s.once||n&&s.context!==n||eT(this,i);else{for(var o=0,a=[],c=s.length;o<c;o++)(s[o].fn!==t||r&&!s[o].once||n&&s[o].context!==n)&&a.push(s[o]);a.length?this._events[i]=1===a.length?a[0]:a:eT(this,i)}return this},eS.prototype.removeAllListeners=function(e){var t;return e?(t=ey?ey+e:e,this._events[t]&&eT(this,t)):(this._events=new eC,this._eventsCount=0),this},eS.prototype.off=eS.prototype.removeListener,eS.prototype.addListener=eS.prototype.on,eS.prefixed=ey,eS.EventEmitter=eS,e_=eS;var ek=function(e){return e.Data="data",e.Media="media",e}({}),eR=function(e){return e.BrowserIncompatible="browser-incompatible",e.Disconnected="disconnected",e.InvalidID="invalid-id",e.InvalidKey="invalid-key",e.Network="network",e.PeerUnavailable="peer-unavailable",e.SslUnavailable="ssl-unavailable",e.ServerError="server-error",e.SocketError="socket-error",e.SocketClosed="socket-closed",e.UnavailableID="unavailable-id",e.WebRTC="webrtc",e}({}),eP=function(e){return e.NegotiationFailed="negotiation-failed",e.ConnectionClosed="connection-closed",e}({}),ew=function(e){return e.NotOpenYet="not-open-yet",e.MessageToBig="message-too-big",e}({}),eE=function(e){return e.Binary="binary",e.BinaryUTF8="binary-utf8",e.JSON="json",e.None="raw",e}({}),ex=function(e){return e.Message="message",e.Disconnected="disconnected",e.Error="error",e.Close="close",e}({}),eD=function(e){return e.Heartbeat="HEARTBEAT",e.Candidate="CANDIDATE",e.Offer="OFFER",e.Answer="ANSWER",e.Open="OPEN",e.Error="ERROR",e.IdTaken="ID-TAKEN",e.InvalidKey="INVALID-KEY",e.Leave="LEAVE",e.Expire="EXPIRE",e}({});let eI="1.5.5";class eM extends e_.EventEmitter{start(e,t){this._id=e;let n=`${this._baseUrl}&id=${e}&token=${t}`;!this._socket&&this._disconnected&&(this._socket=new WebSocket(n+"&version="+eI),this._disconnected=!1,this._socket.onmessage=e=>{let t;try{t=JSON.parse(e.data),em.log("Server message received:",t)}catch(t){em.log("Invalid server message",e.data);return}this.emit(ex.Message,t)},this._socket.onclose=e=>{this._disconnected||(em.log("Socket closed.",e),this._cleanup(),this._disconnected=!0,this.emit(ex.Disconnected))},this._socket.onopen=()=>{this._disconnected||(this._sendQueuedMessages(),em.log("Socket open"),this._scheduleHeartbeat())})}_scheduleHeartbeat(){this._wsPingTimer=setTimeout(()=>{this._sendHeartbeat()},this.pingInterval)}_sendHeartbeat(){if(!this._wsOpen())return void em.log("Cannot send heartbeat, because socket closed");let e=JSON.stringify({type:eD.Heartbeat});this._socket.send(e),this._scheduleHeartbeat()}_wsOpen(){return!!this._socket&&1===this._socket.readyState}_sendQueuedMessages(){let e=[...this._messagesQueue];for(let t of(this._messagesQueue=[],e))this.send(t)}send(e){if(this._disconnected)return;if(!this._id)return void this._messagesQueue.push(e);if(!e.type)return void this.emit(ex.Error,"Invalid message");if(!this._wsOpen())return;let t=JSON.stringify(e);this._socket.send(t)}close(){this._disconnected||(this._cleanup(),this._disconnected=!0)}_cleanup(){this._socket&&(this._socket.onopen=this._socket.onmessage=this._socket.onclose=null,this._socket.close(),this._socket=void 0),clearTimeout(this._wsPingTimer)}constructor(e,t,n,r,i,s=5e3){super(),this.pingInterval=s,this._disconnected=!0,this._messagesQueue=[],this._baseUrl=(e?"wss://":"ws://")+t+":"+n+r+"peerjs?key="+i}}class eO{startConnection(e){let t=this._startPeerConnection();if(this.connection.peerConnection=t,this.connection.type===ek.Media&&e._stream&&this._addTracksToConnection(e._stream,t),e.originator){let n=this.connection,r={ordered:!!e.reliable},i=t.createDataChannel(n.label,r);n._initializeDataChannel(i),this._makeOffer()}else this.handleSDP("OFFER",e.sdp)}_startPeerConnection(){em.log("Creating RTCPeerConnection.");let e=new RTCPeerConnection(this.connection.provider.options.config);return this._setupListeners(e),e}_setupListeners(e){let t=this.connection.peer,n=this.connection.connectionId,r=this.connection.type,i=this.connection.provider;em.log("Listening for ICE candidates."),e.onicecandidate=e=>{e.candidate&&e.candidate.candidate&&(em.log(`Received ICE candidates for ${t}:`,e.candidate),i.socket.send({type:eD.Candidate,payload:{candidate:e.candidate,type:r,connectionId:n},dst:t}))},e.oniceconnectionstatechange=()=>{switch(e.iceConnectionState){case"failed":em.log("iceConnectionState is failed, closing connections to "+t),this.connection.emitError(eP.NegotiationFailed,"Negotiation of connection to "+t+" failed."),this.connection.close();break;case"closed":em.log("iceConnectionState is closed, closing connections to "+t),this.connection.emitError(eP.ConnectionClosed,"Connection to "+t+" closed."),this.connection.close();break;case"disconnected":em.log("iceConnectionState changed to disconnected on the connection with "+t);break;case"completed":e.onicecandidate=()=>{}}this.connection.emit("iceStateChanged",e.iceConnectionState)},em.log("Listening for data channel"),e.ondatachannel=e=>{em.log("Received data channel");let r=e.channel;i.getConnection(t,n)._initializeDataChannel(r)},em.log("Listening for remote stream"),e.ontrack=e=>{em.log("Received remote stream");let r=e.streams[0],s=i.getConnection(t,n);s.type===ek.Media&&this._addStreamToMediaConnection(r,s)}}cleanup(){em.log("Cleaning up PeerConnection to "+this.connection.peer);let e=this.connection.peerConnection;if(!e)return;this.connection.peerConnection=null,e.onicecandidate=e.oniceconnectionstatechange=e.ondatachannel=e.ontrack=()=>{};let t="closed"!==e.signalingState,n=!1,r=this.connection.dataChannel;r&&(n=!!r.readyState&&"closed"!==r.readyState),(t||n)&&e.close()}async _makeOffer(){let e=this.connection.peerConnection,t=this.connection.provider;try{let n=await e.createOffer(this.connection.options.constraints);em.log("Created offer."),this.connection.options.sdpTransform&&"function"==typeof this.connection.options.sdpTransform&&(n.sdp=this.connection.options.sdpTransform(n.sdp)||n.sdp);try{await e.setLocalDescription(n),em.log("Set localDescription:",n,`for:${this.connection.peer}`);let r={sdp:n,type:this.connection.type,connectionId:this.connection.connectionId,metadata:this.connection.metadata};if(this.connection.type===ek.Data){let e=this.connection;r={...r,label:e.label,reliable:e.reliable,serialization:e.serialization}}t.socket.send({type:eD.Offer,payload:r,dst:this.connection.peer})}catch(e){"OperationError: Failed to set local offer sdp: Called in wrong state: kHaveRemoteOffer"!=e&&(t.emitError(eR.WebRTC,e),em.log("Failed to setLocalDescription, ",e))}}catch(e){t.emitError(eR.WebRTC,e),em.log("Failed to createOffer, ",e)}}async _makeAnswer(){let e=this.connection.peerConnection,t=this.connection.provider;try{let n=await e.createAnswer();em.log("Created answer."),this.connection.options.sdpTransform&&"function"==typeof this.connection.options.sdpTransform&&(n.sdp=this.connection.options.sdpTransform(n.sdp)||n.sdp);try{await e.setLocalDescription(n),em.log("Set localDescription:",n,`for:${this.connection.peer}`),t.socket.send({type:eD.Answer,payload:{sdp:n,type:this.connection.type,connectionId:this.connection.connectionId},dst:this.connection.peer})}catch(e){t.emitError(eR.WebRTC,e),em.log("Failed to setLocalDescription, ",e)}}catch(e){t.emitError(eR.WebRTC,e),em.log("Failed to create answer, ",e)}}async handleSDP(e,t){t=new RTCSessionDescription(t);let n=this.connection.peerConnection,r=this.connection.provider;em.log("Setting remote description",t);try{await n.setRemoteDescription(t),em.log(`Set remoteDescription:${e} for:${this.connection.peer}`),"OFFER"===e&&await this._makeAnswer()}catch(e){r.emitError(eR.WebRTC,e),em.log("Failed to setRemoteDescription, ",e)}}async handleCandidate(e){em.log("handleCandidate:",e);try{await this.connection.peerConnection.addIceCandidate(e),em.log(`Added ICE candidate for:${this.connection.peer}`)}catch(e){this.connection.provider.emitError(eR.WebRTC,e),em.log("Failed to handleCandidate, ",e)}}_addTracksToConnection(e,t){if(em.log(`add tracks from stream ${e.id} to peer connection`),!t.addTrack)return em.error("Your browser does't support RTCPeerConnection#addTrack. Ignored.");e.getTracks().forEach(n=>{t.addTrack(n,e)})}_addStreamToMediaConnection(e,t){em.log(`add stream ${e.id} to media connection ${t.connectionId}`),t.addStream(e)}constructor(e){this.connection=e}}class eL extends e_.EventEmitter{emitError(e,t){em.error("Error:",t),this.emit("error",new eA(`${e}`,t))}}class eA extends Error{constructor(e,t){"string"==typeof t?super(t):(super(),Object.assign(this,t)),this.type=e}}class ej extends eL{get open(){return this._open}constructor(e,t,n){super(),this.peer=e,this.provider=t,this.options=n,this._open=!1,this.metadata=n.metadata}}class eB extends ej{get type(){return ek.Media}get localStream(){return this._localStream}get remoteStream(){return this._remoteStream}_initializeDataChannel(e){this.dataChannel=e,this.dataChannel.onopen=()=>{em.log(`DC#${this.connectionId} dc connection success`),this.emit("willCloseOnRemote")},this.dataChannel.onclose=()=>{em.log(`DC#${this.connectionId} dc closed for:`,this.peer),this.close()}}addStream(e){em.log("Receiving stream",e),this._remoteStream=e,super.emit("stream",e)}handleMessage(e){let t=e.type,n=e.payload;switch(e.type){case eD.Answer:this._negotiator.handleSDP(t,n.sdp),this._open=!0;break;case eD.Candidate:this._negotiator.handleCandidate(n.candidate);break;default:em.warn(`Unrecognized message type:${t} from peer:${this.peer}`)}}answer(e,t={}){if(this._localStream)return void em.warn("Local stream already exists on this MediaConnection. Are you answering a call twice?");for(let n of(this._localStream=e,t&&t.sdpTransform&&(this.options.sdpTransform=t.sdpTransform),this._negotiator.startConnection({...this.options._payload,_stream:e}),this.provider._getMessages(this.connectionId)))this.handleMessage(n);this._open=!0}close(){this._negotiator&&(this._negotiator.cleanup(),this._negotiator=null),this._localStream=null,this._remoteStream=null,this.provider&&(this.provider._removeConnection(this),this.provider=null),this.options&&this.options._stream&&(this.options._stream=null),this.open&&(this._open=!1,super.emit("close"))}constructor(e,t,n){super(e,t,n),this._localStream=this.options._stream,this.connectionId=this.options.connectionId||eB.ID_PREFIX+ef.randomToken(),this._negotiator=new eO(this),this._localStream&&this._negotiator.startConnection({_stream:this._localStream,originator:!0})}}eB.ID_PREFIX="mc_";class eU{_buildRequest(e){let t=this._options.secure?"https":"http",{host:n,port:r,path:i,key:s}=this._options,o=new URL(`${t}://${n}:${r}${i}${s}/${e}`);return o.searchParams.set("ts",`${Date.now()}${Math.random()}`),o.searchParams.set("version",eI),fetch(o.href,{referrerPolicy:this._options.referrerPolicy})}async retrieveId(){try{let e=await this._buildRequest("id");if(200!==e.status)throw Error(`Error. Status:${e.status}`);return e.text()}catch(t){em.error("Error retrieving ID",t);let e="";throw"/"===this._options.path&&this._options.host!==ef.CLOUD_HOST&&(e=" If you passed in a `path` to your self-hosted PeerServer, you'll also need to pass in that same path when creating a new Peer."),Error("Could not get an ID from the server."+e)}}async listAllPeers(){try{let e=await this._buildRequest("peers");if(200!==e.status){if(401===e.status){let e="";throw e=this._options.host===ef.CLOUD_HOST?"It looks like you're using the cloud server. You can email team@peerjs.com to enable peer listing for your API key.":"You need to enable `allow_discovery` on your self-hosted PeerServer to use this feature.",Error("It doesn't look like you have permission to list peers IDs. "+e)}throw Error(`Error. Status:${e.status}`)}return e.json()}catch(e){throw em.error("Error retrieving list peers",e),Error("Could not get list peers from the server."+e)}}constructor(e){this._options=e}}class eF extends ej{get type(){return ek.Data}_initializeDataChannel(e){this.dataChannel=e,this.dataChannel.onopen=()=>{em.log(`DC#${this.connectionId} dc connection success`),this._open=!0,this.emit("open")},this.dataChannel.onmessage=e=>{em.log(`DC#${this.connectionId} dc onmessage:`,e.data)},this.dataChannel.onclose=()=>{em.log(`DC#${this.connectionId} dc closed for:`,this.peer),this.close()}}close(e){if(e?.flush)return void this.send({__peerData:{type:"close"}});this._negotiator&&(this._negotiator.cleanup(),this._negotiator=null),this.provider&&(this.provider._removeConnection(this),this.provider=null),this.dataChannel&&(this.dataChannel.onopen=null,this.dataChannel.onmessage=null,this.dataChannel.onclose=null,this.dataChannel=null),this.open&&(this._open=!1,super.emit("close"))}send(e,t=!1){return this.open?this._send(e,t):void this.emitError(ew.NotOpenYet,"Connection is not open. You should listen for the `open` event before sending messages.")}async handleMessage(e){let t=e.payload;switch(e.type){case eD.Answer:await this._negotiator.handleSDP(e.type,t.sdp);break;case eD.Candidate:await this._negotiator.handleCandidate(t.candidate);break;default:em.warn("Unrecognized message type:",e.type,"from peer:",this.peer)}}constructor(e,t,n){super(e,t,n),this.connectionId=this.options.connectionId||eF.ID_PREFIX+eh(),this.label=this.options.label||this.connectionId,this.reliable=!!this.options.reliable,this._negotiator=new eO(this),this._negotiator.startConnection(this.options._payload||{originator:!0,reliable:this.reliable})}}eF.ID_PREFIX="dc_",eF.MAX_BUFFERED_AMOUNT=8388608;class eN extends eF{get bufferSize(){return this._bufferSize}_initializeDataChannel(e){super._initializeDataChannel(e),this.dataChannel.binaryType="arraybuffer",this.dataChannel.addEventListener("message",e=>this._handleDataMessage(e))}_bufferedSend(e){(this._buffering||!this._trySend(e))&&(this._buffer.push(e),this._bufferSize=this._buffer.length)}_trySend(e){if(!this.open)return!1;if(this.dataChannel.bufferedAmount>eF.MAX_BUFFERED_AMOUNT)return this._buffering=!0,setTimeout(()=>{this._buffering=!1,this._tryBuffer()},50),!1;try{this.dataChannel.send(e)}catch(e){return em.error(`DC#:${this.connectionId} Error when sending:`,e),this._buffering=!0,this.close(),!1}return!0}_tryBuffer(){if(!this.open||0===this._buffer.length)return;let e=this._buffer[0];this._trySend(e)&&(this._buffer.shift(),this._bufferSize=this._buffer.length,this._tryBuffer())}close(e){if(e?.flush)return void this.send({__peerData:{type:"close"}});this._buffer=[],this._bufferSize=0,super.close()}constructor(...e){super(...e),this._buffer=[],this._bufferSize=0,this._buffering=!1}}class ez extends eN{close(e){super.close(e),this._chunkedData={}}_handleDataMessage({data:e}){let t=i(e),n=t.__peerData;if(n)return"close"===n.type?void this.close():void this._handleChunk(t);this.emit("data",t)}_handleChunk(e){let t=e.__peerData,n=this._chunkedData[t]||{data:[],count:0,total:e.total};if(n.data[e.n]=new Uint8Array(e.data),n.count++,this._chunkedData[t]=n,n.total===n.count){delete this._chunkedData[t];let e=function(e){let t=0;for(let n of e)t+=n.byteLength;let n=new Uint8Array(t),r=0;for(let t of e)n.set(t,r),r+=t.byteLength;return n}(n.data);this._handleDataMessage({data:e})}}_send(e,t){let n=s(e);return n instanceof Promise?this._send_blob(n):!t&&n.byteLength>this.chunker.chunkedMTU?void this._sendChunks(n):void this._bufferedSend(n)}async _send_blob(e){let t=await e;if(t.byteLength>this.chunker.chunkedMTU)return void this._sendChunks(t);this._bufferedSend(t)}_sendChunks(e){let t=this.chunker.chunk(e);for(let e of(em.log(`DC#${this.connectionId} Try to send ${t.length} chunks...`),t))this.send(e,!0)}constructor(e,t,r){super(e,t,r),this.chunker=new n,this.serialization=eE.Binary,this._chunkedData={}}}class e$ extends eN{_handleDataMessage({data:e}){super.emit("data",e)}_send(e,t){this._bufferedSend(e)}constructor(...e){super(...e),this.serialization=eE.None}}class eV extends eN{_handleDataMessage({data:e}){let t=this.parse(this.decoder.decode(e)),n=t.__peerData;if(n&&"close"===n.type)return void this.close();this.emit("data",t)}_send(e,t){let n=this.encoder.encode(this.stringify(e));if(n.byteLength>=ef.chunkedMTU)return void this.emitError(ew.MessageToBig,"Message too big for JSON channel");this._bufferedSend(n)}constructor(...e){super(...e),this.serialization=eE.JSON,this.encoder=new TextEncoder,this.decoder=new TextDecoder,this.stringify=JSON.stringify,this.parse=JSON.parse}}class eG extends eL{get id(){return this._id}get options(){return this._options}get open(){return this._open}get socket(){return this._socket}get connections(){let e=Object.create(null);for(let[t,n]of this._connections)e[t]=n;return e}get destroyed(){return this._destroyed}get disconnected(){return this._disconnected}_createServerConnection(){let e=new eM(this._options.secure,this._options.host,this._options.port,this._options.path,this._options.key,this._options.pingInterval);return e.on(ex.Message,e=>{this._handleMessage(e)}),e.on(ex.Error,e=>{this._abort(eR.SocketError,e)}),e.on(ex.Disconnected,()=>{this.disconnected||(this.emitError(eR.Network,"Lost connection to server."),this.disconnect())}),e.on(ex.Close,()=>{this.disconnected||this._abort(eR.SocketClosed,"Underlying socket is already closed.")}),e}_initialize(e){this._id=e,this.socket.start(e,this._options.token)}_handleMessage(e){let t=e.type,n=e.payload,r=e.src;switch(t){case eD.Open:this._lastServerId=this.id,this._open=!0,this.emit("open",this.id);break;case eD.Error:this._abort(eR.ServerError,n.msg);break;case eD.IdTaken:this._abort(eR.UnavailableID,`ID "${this.id}" is taken`);break;case eD.InvalidKey:this._abort(eR.InvalidKey,`API KEY "${this._options.key}" is invalid`);break;case eD.Leave:em.log(`Received leave message from ${r}`),this._cleanupPeer(r),this._connections.delete(r);break;case eD.Expire:this.emitError(eR.PeerUnavailable,`Could not connect to peer ${r}`);break;case eD.Offer:{let e=n.connectionId,t=this.getConnection(r,e);if(t&&(t.close(),em.warn(`Offer received for existing Connection ID:${e}`)),n.type===ek.Media){let i=new eB(r,this,{connectionId:e,_payload:n,metadata:n.metadata});t=i,this._addConnection(r,t),this.emit("call",i)}else{if(n.type!==ek.Data)return void em.warn(`Received malformed connection type:${n.type}`);let i=new this._serializers[n.serialization](r,this,{connectionId:e,_payload:n,metadata:n.metadata,label:n.label,serialization:n.serialization,reliable:n.reliable});t=i,this._addConnection(r,t),this.emit("connection",i)}for(let n of this._getMessages(e))t.handleMessage(n);break}default:{if(!n)return void em.warn(`You received a malformed message from ${r} of type ${t}`);let i=n.connectionId,s=this.getConnection(r,i);s&&s.peerConnection?s.handleMessage(e):i?this._storeMessage(i,e):em.warn("You received an unrecognized message:",e)}}}_storeMessage(e,t){this._lostMessages.has(e)||this._lostMessages.set(e,[]),this._lostMessages.get(e).push(t)}_getMessages(e){let t=this._lostMessages.get(e);return t?(this._lostMessages.delete(e),t):[]}connect(e,t={}){if(t={serialization:"default",...t},this.disconnected){em.warn("You cannot connect to a new Peer because you called .disconnect() on this Peer and ended your connection with the server. You can create a new Peer to reconnect, or call reconnect on this peer if you believe its ID to still be available."),this.emitError(eR.Disconnected,"Cannot connect to new Peer after disconnecting from server.");return}let n=new this._serializers[t.serialization](e,this,t);return this._addConnection(e,n),n}call(e,t,n={}){if(this.disconnected){em.warn("You cannot connect to a new Peer because you called .disconnect() on this Peer and ended your connection with the server. You can create a new Peer to reconnect."),this.emitError(eR.Disconnected,"Cannot connect to new Peer after disconnecting from server.");return}if(!t)return void em.error("To call a peer, you must provide a stream from your browser's `getUserMedia`.");let r=new eB(e,this,{...n,_stream:t});return this._addConnection(e,r),r}_addConnection(e,t){em.log(`add connection ${t.type}:${t.connectionId} to peerId:${e}`),this._connections.has(e)||this._connections.set(e,[]),this._connections.get(e).push(t)}_removeConnection(e){let t=this._connections.get(e.peer);if(t){let n=t.indexOf(e);-1!==n&&t.splice(n,1)}this._lostMessages.delete(e.connectionId)}getConnection(e,t){let n=this._connections.get(e);if(!n)return null;for(let e of n)if(e.connectionId===t)return e;return null}_delayedAbort(e,t){setTimeout(()=>{this._abort(e,t)},0)}_abort(e,t){em.error("Aborting!"),this.emitError(e,t),this._lastServerId?this.disconnect():this.destroy()}destroy(){this.destroyed||(em.log(`Destroy peer with ID:${this.id}`),this.disconnect(),this._cleanup(),this._destroyed=!0,this.emit("close"))}_cleanup(){for(let e of this._connections.keys())this._cleanupPeer(e),this._connections.delete(e);this.socket.removeAllListeners()}_cleanupPeer(e){let t=this._connections.get(e);if(t)for(let e of t)e.close()}disconnect(){if(this.disconnected)return;let e=this.id;em.log(`Disconnect peer with ID:${e}`),this._disconnected=!0,this._open=!1,this.socket.close(),this._lastServerId=e,this._id=null,this.emit("disconnected",e)}reconnect(){if(this.disconnected&&!this.destroyed)em.log(`Attempting reconnection to server with ID ${this._lastServerId}`),this._disconnected=!1,this._initialize(this._lastServerId);else if(this.destroyed)throw Error("This peer cannot reconnect to the server. It has already been destroyed.");else if(this.disconnected||this.open)throw Error(`Peer ${this.id} cannot reconnect because it is not disconnected from the server!`);else em.error("In a hurry? We're still trying to make the initial connection!")}listAllPeers(e=e=>{}){this._api.listAllPeers().then(t=>e(t)).catch(e=>this._abort(eR.ServerError,e))}constructor(e,t){let n;if(super(),this._serializers={raw:e$,json:eV,binary:ez,"binary-utf8":ez,default:ez},this._id=null,this._lastServerId=null,this._destroyed=!1,this._disconnected=!1,this._open=!1,this._connections=new Map,this._lostMessages=new Map,e&&e.constructor==Object?t=e:e&&(n=e.toString()),t={debug:0,host:ef.CLOUD_HOST,port:ef.CLOUD_PORT,path:"/",key:eG.DEFAULT_KEY,token:ef.randomToken(),config:ef.defaultConfig,referrerPolicy:"strict-origin-when-cross-origin",serializers:{},...t},this._options=t,this._serializers={...this._serializers,...this.options.serializers},"/"===this._options.host&&(this._options.host=window.location.hostname),this._options.path&&("/"!==this._options.path[0]&&(this._options.path="/"+this._options.path),"/"!==this._options.path[this._options.path.length-1]&&(this._options.path+="/")),void 0===this._options.secure&&this._options.host!==ef.CLOUD_HOST?this._options.secure=ef.isSecure():this._options.host==ef.CLOUD_HOST&&(this._options.secure=!0),this._options.logFunction&&em.setLogFunction(this._options.logFunction),em.logLevel=this._options.debug||0,this._api=new eU(t),this._socket=this._createServerConnection(),!ef.supports.audioVideo&&!ef.supports.data)return void this._delayedAbort(eR.BrowserIncompatible,"The current browser does not support WebRTC");if(n&&!ef.validateId(n))return void this._delayedAbort(eR.InvalidID,`ID "${n}" is invalid`);n?this._initialize(n):this._api.retrieveId().then(e=>this._initialize(e)).catch(e=>this._abort(eR.ServerError,e))}}eG.DEFAULT_KEY="peerjs",window.peerjs={Peer:eG,util:ef},window.Peer=eG})();
 //# sourceMappingURL=peerjs.min.js.map
 
-</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>界域 · 暮钟邮局 | TRPG Studio V0.9</title><style>:root{color-scheme:dark;--bg:#101419;--panel:#171d24;--line:#303a46;--ink:#e3e8ed;--sub:#95a4b1;--accent:#ddb87a;--blue:#81a5bf;--tile:42px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px system-ui,'Microsoft YaHei',sans-serif}button,input,select,textarea{font:inherit;color:inherit;background:#10161d;border:1px solid var(--line);border-radius:5px;padding:8px;min-width:0}button{cursor:pointer;white-space:nowrap;background:#222b35}button:hover{border-color:var(--accent)}button.active,.primary{background:var(--accent);color:#202020;border-color:var(--accent);font-weight:650}button.danger{color:#efa4a0}button:disabled{opacity:.4;cursor:not-allowed}input,select,textarea{width:100%}input[type=checkbox]{width:auto;accent-color:var(--accent)}label{display:block;color:var(--sub);font-size:12px;margin:9px 0}label input,label select,label textarea{margin-top:5px;color:var(--ink)}.check{display:flex;align-items:center;gap:6px}.check input{margin:0}header{height:65px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:0 22px;background:#151b22}.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;letter-spacing:2px}.brand small{font-size:10px;letter-spacing:1px;color:var(--sub);display:block}.logo{background:var(--accent);color:#151b22;border-radius:7px;padding:7px 11px}.badge{border:1px solid var(--line);border-radius:20px;color:var(--sub);padding:5px 10px;font-size:12px;margin-left:auto}#landing{max-width:1020px;margin:8vh auto;display:grid;grid-template-columns:1.3fr 1fr;gap:65px;padding:25px}.intro{align-self:center}.intro h1{font-size:clamp(34px,5vw,64px);line-height:1.15;margin:20px 0}.intro p{font-size:17px;color:var(--sub);line-height:1.7}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:2px}.login{background:var(--panel);border:1px solid var(--line);padding:25px;border-radius:12px}.login button{width:100%}h2{font-size:18px;margin:0 0 12px}hr{border:0;border-top:1px solid var(--line);margin:22px 0}#workspace{display:grid;grid-template-columns:225px minmax(0,1fr) 300px;height:calc(100vh - 65px)}[hidden]{display:none!important}aside{background:var(--panel);padding:12px;overflow:auto;border-right:1px solid var(--line)}#right{border-left:1px solid var(--line);border-right:0;display:flex;flex-direction:column;gap:3px}.sectionhead{font-weight:700;font-size:13px;margin:12px 0 9px;display:flex;justify-content:space-between;align-items:center}.sectionhead span{font-size:9px;color:var(--sub);letter-spacing:1px}.row{display:flex;gap:6px;align-items:center;margin:6px 0}.row>*{min-width:0}.row label{flex:1}.row.end{justify-content:flex-end}.full{width:100%;margin:4px 0}.muted{color:var(--sub);font-size:12px;line-height:1.5}.listitem{display:block;width:100%;text-align:left;margin:4px 0;overflow:hidden;text-overflow:ellipsis}.member{padding:7px 3px;border-bottom:1px solid #29333e;display:flex;justify-content:space-between;gap:6px}.member small{color:var(--sub)}#center{min-width:0;display:flex;flex-direction:column;overflow:hidden}.topbar,.toolbar,.mapfoot,.eventhead{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}.topbar{justify-content:space-between}.tabs,.compact{display:flex;gap:5px;align-items:center;margin:0}.toolbar button{font-size:12px;padding:6px 9px}.mapfoot{justify-content:space-between;color:var(--sub);font-size:12px;border-top:1px solid var(--line);border-bottom:0}#mapPanel,#eventPanel{flex:1;min-height:0;display:flex;flex-direction:column}.mapviewport{flex:1;overflow:auto;display:flex;align-items:flex-start;justify-content:flex-start;padding:25px;background:radial-gradient(ellipse at center,#222c35,#101419)}.map{display:grid;position:relative;flex:none;border:1px solid #58636e;box-shadow:0 12px 40px #0006;user-select:none;background-size:100% 100%}.cell{width:var(--tile);height:var(--tile);border-right:1px solid #8493a234;border-bottom:1px solid #8493a234;position:relative;display:flex;align-items:center;justify-content:center;background:#39444d33}.cell.floor{background:#85796470}.cell.wall{background:#343d46;box-shadow:inset 0 0 0 3px #65717a}.cell.water{background:#315b74b0}.cell.fogged{background:#080a0e;box-shadow:none}.cell.gmfog:after{content:'';position:absolute;inset:0;background:#080a0e99;pointer-events:none;z-index:1}.cell:hover{outline:2px solid var(--accent);z-index:4}.piece{z-index:2;position:absolute;border-radius:50%;width:calc(var(--tile)*.78);height:calc(var(--tile)*.78);padding:0;background:#577e94;border:2px solid #b0d3e5;display:grid;place-items:center;overflow:hidden;font-weight:bold;font-size:12px;cursor:grab;color:white}.piece.object{border-radius:5px;background:#8c704e;border-color:#e4c28c;width:calc(var(--tile)*.62);height:calc(var(--tile)*.62);right:1px;bottom:1px;z-index:3;cursor:pointer}.piece.selected{outline:3px solid #f8d78a}.piece.hiddenpiece{opacity:.48;border-style:dashed}.piece img{width:100%;height:100%;object-fit:cover;pointer-events:none}.piece span{pointer-events:none}.formgrid{padding:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-bottom:1px solid var(--line)}.formgrid label{margin:0}.eventhead select{max-width:200px}.eventbody{display:grid;grid-template-columns:minmax(0,1fr) 220px;flex:1;min-height:0}.graphwrap{display:flex;flex-direction:column;min-width:0;overflow:auto}.graphwrap .toolbar{position:sticky;top:0;z-index:5}.graphwrap #graph{position:relative;min-height:900px;width:1200px;flex:1;background-image:radial-gradient(#4d5763 1px,transparent 1px);background-size:22px 22px}.node{position:absolute;width:170px;min-height:65px;background:#222f3c;border:1px solid #607285;border-radius:7px;padding:10px;cursor:grab;user-select:none;box-shadow:0 5px 12px #0005}.node.selected{border:2px solid var(--accent)}.node small{color:var(--sub);display:block;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.node b{font-size:13px}#edges{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;overflow:visible}#nodeProps{padding:12px;border-left:1px solid var(--line);overflow:auto;background:#151c24}#assetPanel{padding:20px;overflow:auto}#assetGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:20px}.asset{background:var(--panel);border:1px solid var(--line);padding:8px;border-radius:6px;overflow-wrap:anywhere}.asset img{width:100%;height:100px;object-fit:contain}#log{flex:1;min-height:130px;overflow:auto;font-size:12px;line-height:1.6;background:#11171e;border:1px solid var(--line);border-radius:5px;padding:8px}.logline{padding:5px 0;border-bottom:1px solid #26303a;overflow-wrap:anywhere}.logline.private{color:#d5a96c}.logline time{color:#758492;font-size:10px;display:block}#inspector,#gmControl{border-bottom:1px solid var(--line);padding-bottom:8px}.entitylist{max-height:145px;overflow:auto}.toast{color:white}#toast{position:fixed;bottom:20px;right:20px;max-width:400px;background:#263747;border:1px solid #7993aa;padding:12px 18px;border-radius:8px;box-shadow:0 8px 28px #0008;z-index:30;display:none}#toast.show{display:block}dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:22px;width:min(430px,90vw)}dialog::backdrop{background:#0009}@media(max-width:1050px){#workspace{grid-template-columns:180px minmax(0,1fr) 250px}.eventbody{grid-template-columns:minmax(0,1fr) 180px}}@media(max-width:760px){#landing{grid-template-columns:1fr;gap:20px;margin:0 auto}#workspace{height:auto;grid-template-columns:1fr}#center{height:65vh}#right{min-height:450px}#left{max-height:320px}header{padding:0 10px;gap:8px}.brand small{display:none}.eventbody{grid-template-columns:1fr 155px}}
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>界域 · 暮钟邮局 | TRPG Studio V0.10.0</title><style>:root{color-scheme:dark;--bg:#101419;--panel:#171d24;--line:#303a46;--ink:#e3e8ed;--sub:#95a4b1;--accent:#ddb87a;--blue:#81a5bf;--tile:42px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px system-ui,'Microsoft YaHei',sans-serif}button,input,select,textarea{font:inherit;color:inherit;background:#10161d;border:1px solid var(--line);border-radius:5px;padding:8px;min-width:0}button{cursor:pointer;white-space:nowrap;background:#222b35}button:hover{border-color:var(--accent)}button.active,.primary{background:var(--accent);color:#202020;border-color:var(--accent);font-weight:650}button.danger{color:#efa4a0}button:disabled{opacity:.4;cursor:not-allowed}input,select,textarea{width:100%}input[type=checkbox]{width:auto;accent-color:var(--accent)}label{display:block;color:var(--sub);font-size:12px;margin:9px 0}label input,label select,label textarea{margin-top:5px;color:var(--ink)}.check{display:flex;align-items:center;gap:6px}.check input{margin:0}header{height:65px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:0 22px;background:#151b22}.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;letter-spacing:2px}.brand small{font-size:10px;letter-spacing:1px;color:var(--sub);display:block}.logo{background:var(--accent);color:#151b22;border-radius:7px;padding:7px 11px}.badge{border:1px solid var(--line);border-radius:20px;color:var(--sub);padding:5px 10px;font-size:12px;margin-left:auto}#landing{max-width:1020px;margin:8vh auto;display:grid;grid-template-columns:1.3fr 1fr;gap:65px;padding:25px}.intro{align-self:center}.intro h1{font-size:clamp(34px,5vw,64px);line-height:1.15;margin:20px 0}.intro p{font-size:17px;color:var(--sub);line-height:1.7}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:2px}.login{background:var(--panel);border:1px solid var(--line);padding:25px;border-radius:12px}.login button{width:100%}h2{font-size:18px;margin:0 0 12px}hr{border:0;border-top:1px solid var(--line);margin:22px 0}#workspace{display:grid;grid-template-columns:225px minmax(0,1fr) 300px;height:calc(100vh - 65px)}[hidden]{display:none!important}aside{background:var(--panel);padding:12px;overflow:auto;border-right:1px solid var(--line)}#right{border-left:1px solid var(--line);border-right:0;display:flex;flex-direction:column;gap:3px}.sectionhead{font-weight:700;font-size:13px;margin:12px 0 9px;display:flex;justify-content:space-between;align-items:center}.sectionhead span{font-size:9px;color:var(--sub);letter-spacing:1px}.row{display:flex;gap:6px;align-items:center;margin:6px 0}.row>*{min-width:0}.row label{flex:1}.row.end{justify-content:flex-end}.full{width:100%;margin:4px 0}.muted{color:var(--sub);font-size:12px;line-height:1.5}.listitem{display:block;width:100%;text-align:left;margin:4px 0;overflow:hidden;text-overflow:ellipsis}.member{padding:7px 3px;border-bottom:1px solid #29333e;display:flex;justify-content:space-between;gap:6px}.member small{color:var(--sub)}#center{min-width:0;display:flex;flex-direction:column;overflow:hidden}.topbar,.toolbar,.mapfoot,.eventhead{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}.topbar{justify-content:space-between}.tabs,.compact{display:flex;gap:5px;align-items:center;margin:0}.toolbar button{font-size:12px;padding:6px 9px}.mapfoot{justify-content:space-between;color:var(--sub);font-size:12px;border-top:1px solid var(--line);border-bottom:0}#mapPanel,#eventPanel{flex:1;min-height:0;display:flex;flex-direction:column}.mapviewport{flex:1;overflow:auto;display:flex;align-items:flex-start;justify-content:flex-start;padding:25px;background:radial-gradient(ellipse at center,#222c35,#101419)}.map{display:grid;position:relative;flex:none;border:1px solid #58636e;box-shadow:0 12px 40px #0006;user-select:none;background-size:100% 100%}.cell{width:var(--tile);height:var(--tile);border-right:1px solid #8493a234;border-bottom:1px solid #8493a234;position:relative;display:flex;align-items:center;justify-content:center;background:#39444d33}.cell.floor{background:#85796470}.cell.wall{background:#343d46;box-shadow:inset 0 0 0 3px #65717a}.cell.water{background:#315b74b0}.cell.fogged{background:#080a0e;box-shadow:none}.cell.gmfog:after{content:'';position:absolute;inset:0;background:#080a0e99;pointer-events:none;z-index:1}.cell:hover{outline:2px solid var(--accent);z-index:4}.piece{z-index:2;position:absolute;border-radius:50%;width:calc(var(--tile)*.78);height:calc(var(--tile)*.78);padding:0;background:#577e94;border:2px solid #b0d3e5;display:grid;place-items:center;overflow:hidden;font-weight:bold;font-size:12px;cursor:grab;color:white}.piece.object{border-radius:5px;background:#8c704e;border-color:#e4c28c;width:calc(var(--tile)*.62);height:calc(var(--tile)*.62);right:1px;bottom:1px;z-index:3;cursor:pointer}.piece.selected{outline:3px solid #f8d78a}.piece.hiddenpiece{opacity:.48;border-style:dashed}.piece img{width:100%;height:100%;object-fit:cover;pointer-events:none}.piece span{pointer-events:none}.formgrid{padding:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-bottom:1px solid var(--line)}.formgrid label{margin:0}.eventhead select{max-width:200px}.eventbody{display:grid;grid-template-columns:minmax(0,1fr) 220px;flex:1;min-height:0}.graphwrap{display:flex;flex-direction:column;min-width:0;overflow:auto}.graphwrap .toolbar{position:sticky;top:0;z-index:5}.graphwrap #graph{position:relative;min-height:900px;width:1200px;flex:1;background-image:radial-gradient(#4d5763 1px,transparent 1px);background-size:22px 22px}.node{position:absolute;width:170px;min-height:65px;background:#222f3c;border:1px solid #607285;border-radius:7px;padding:10px;cursor:grab;user-select:none;box-shadow:0 5px 12px #0005}.node.selected{border:2px solid var(--accent)}.node small{color:var(--sub);display:block;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.node b{font-size:13px}#edges{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;overflow:visible}#nodeProps{padding:12px;border-left:1px solid var(--line);overflow:auto;background:#151c24}#assetPanel{padding:20px;overflow:auto}#assetGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:20px}.asset{background:var(--panel);border:1px solid var(--line);padding:8px;border-radius:6px;overflow-wrap:anywhere}.asset img{width:100%;height:100px;object-fit:contain}#log{flex:1;min-height:130px;overflow:auto;font-size:12px;line-height:1.6;background:#11171e;border:1px solid var(--line);border-radius:5px;padding:8px}.logline{padding:5px 0;border-bottom:1px solid #26303a;overflow-wrap:anywhere}.logline.private{color:#d5a96c}.logline time{color:#758492;font-size:10px;display:block}#inspector,#gmControl{border-bottom:1px solid var(--line);padding-bottom:8px}.entitylist{max-height:145px;overflow:auto}.toast{color:white}#toast{position:fixed;bottom:20px;right:20px;max-width:400px;background:#263747;border:1px solid #7993aa;padding:12px 18px;border-radius:8px;box-shadow:0 8px 28px #0008;z-index:30;display:none}#toast.show{display:block}dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:22px;width:min(430px,90vw)}dialog::backdrop{background:#0009}@media(max-width:1050px){#workspace{grid-template-columns:180px minmax(0,1fr) 250px}.eventbody{grid-template-columns:minmax(0,1fr) 180px}}@media(max-width:760px){#landing{grid-template-columns:1fr;gap:20px;margin:0 auto}#workspace{height:auto;grid-template-columns:1fr}#center{height:65vh}#right{min-height:450px}#left{max-height:320px}header{padding:0 10px;gap:8px}.brand small{display:none}.eventbody{grid-template-columns:1fr 155px}}
 
 [hidden]{display:none!important}#circlePanel{flex:1;min-height:0;overflow:auto;padding:16px;background:#11171e}.crhead{margin:0 0 16px}.crtitle{font-size:21px;font-weight:700;color:var(--accent)}.crcard{background:var(--panel);border:1px solid var(--line);padding:14px;margin-bottom:12px;border-radius:9px}.crgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:8px 0}.crstat{border:1px solid var(--line);padding:9px;border-radius:5px;display:flex;flex-direction:column;gap:4px}.crstat small{color:var(--sub)}.crstat strong{font-size:19px}.crresource{border-top:1px solid var(--line);padding:12px 0}.crnote{white-space:pre-wrap;overflow-wrap:anywhere}.crcard a{color:var(--accent)}dialog{width:min(720px,94vw);max-height:90vh;overflow:auto}#dialogFields textarea{min-height:70px}.tabs{flex-wrap:wrap}@media(max-width:760px){#center:has(#circlePanel:not([hidden])){height:auto;min-height:65vh}#circlePanel{max-height:none;overflow:visible}.crgrid{grid-template-columns:repeat(auto-fit,minmax(95px,1fr))}}#crEditor{scroll-margin-top:12px}.crerror{color:#ffb4a9;background:#482c30;border:1px solid #87565a;padding:10px;border-radius:6px;white-space:pre-wrap}.crsave{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 0;background:var(--panel)}#crEditor input,#crEditor textarea{width:100%;min-width:0}.crsave .primary{min-width:130px}.crcard .row{flex-wrap:wrap}.crquick{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap}.crquick label{flex:1;min-width:160px}.crquick button{margin-bottom:5px}@media(max-width:760px){#crEditor{padding:12px}.crsave{position:sticky;bottom:0;z-index:5;border-top:1px solid var(--line)}} 
 :root{--bg:#10141c;--panel:#19212c;--line:#303e50;--ink:#e7edf5;--sub:#9eafc0;--accent:#e4c68c;--blue:#78b8d7}body{font-size:13px}header{height:58px;background:#121923}#workspace{height:calc(100vh - 58px);grid-template-columns:210px minmax(0,1fr) 280px}aside{padding:12px 10px}.topbar{padding:8px 10px}.tabs button{background:transparent;border-color:transparent;padding:8px 11px}.tabs button.active{background:#304156;color:#e4c68c;border-color:#50627a}.toolbar{padding:7px 10px;gap:5px}#v2MapBar{background:#131c26}#v2MapBar label{display:flex;align-items:center;gap:5px;margin:0;white-space:nowrap}#v2MapBar input[type=number]{width:57px;padding:4px;margin:0}#v2MapBar button{padding:5px 8px}.mapviewport{background-color:#0d131b;background-image:radial-gradient(#40506755 1px,transparent 1px);background-size:20px 20px;touch-action:none}.map{margin:auto;isolation:isolate}.map.nogrid .cell{border-color:transparent}.map .cell{background-color:#63758b13}.map .cell.wall{background:#46505c;box-shadow:inset 0 0 0 3px #8492a0}.map .cell.floor{background:#8b79556a}.map .cell.water{background:#28658c99}.map .cell.fogged{background:#080b10!important;box-shadow:none}.map .piece{overflow:visible;border-width:2px;box-shadow:0 2px 8px #0008}.map .piece img{border-radius:inherit}.piece .hpStrip{position:absolute;bottom:-5px;left:0;right:0;height:5px;background:#222;border-radius:3px;overflow:hidden;pointer-events:none}.hpStrip i{display:block;height:100%;background:#71cda0}.piece .tokenName{position:absolute;top:100%;margin-top:6px;white-space:nowrap;background:#111b25d9;padding:1px 3px;border-radius:3px;max-width:100px;overflow:hidden;text-overflow:ellipsis;font-size:10px}.piece.turn{outline:3px solid #f1d28c}.map .measureLayer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}.map .cell:hover{outline:1px solid #e4c68c}.v2turn{display:flex;justify-content:space-between;align-items:center;gap:5px;margin:3px 0;padding:6px 8px;background:#101923;border-radius:5px}.v2turn.now{border:1px solid var(--accent)}#v2Initiative{padding:8px 0;border-bottom:1px solid var(--line)}#stagePanel{flex:1;display:flex;flex-direction:column;min-height:0;overflow:auto}#stageView{position:relative;min-height:380px;flex:1;background:#111820;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}.stageActors{display:flex;justify-content:space-around;align-items:flex-end;gap:12px;padding:24px;min-height:250px;flex:1}.stageActor{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:1;max-width:33%;color:white;text-shadow:0 2px 4px black}.stageActor img{max-width:100%;max-height:290px;object-fit:contain}.stageActor .placeholder{width:95px;height:150px;border:1px dashed #8795a7;background:#203041aa;display:grid;place-items:center}.stageDialogue{background:#0b111bdc;border-top:1px solid #9cabbc;padding:20px 25px;white-space:pre-wrap;min-height:100px;z-index:2}.stageDialogue b{display:block;color:var(--accent);margin-bottom:10px}.stageNovel .stageActors{justify-content:center}.stageNovel .stageActor{max-width:50%}#stageView .stageCaption{position:absolute;left:12px;top:12px;padding:6px 9px;background:#10151ed9;color:var(--sub);border-radius:4px}.previewOn #tools button:not([data-tool=measure]):not([data-tool=range]):not([data-tool=pan]){display:none}.previewOn #inspector,.previewOn #gmControl{display:none} @media(max-width:760px){#workspace{height:auto;grid-template-columns:1fr}#center{height:75vh}#right{min-height:350px}#stageView{min-height:320px}.stageActor img{max-height:210px}}.v3overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}.cell.v3dark{background:#111!important;z-index:6}.crcard button{margin:4px 0}.lyric-panel{width:min(980px,94vw);max-height:90vh;overflow:auto;background:#141920;color:#e8e4dc;border:1px solid #8f7954;padding:20px;border-radius:12px}.lyric-columns{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}.lyric-columns section{min-width:0}.lyric-columns section:nth-child(2){display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;align-content:start}.lyric-columns label{margin:4px 0}.lyric-columns textarea{resize:vertical}.lyric-buttons{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.lyric-buttons select{width:auto;max-width:100%}.lyric-monitor{background:radial-gradient(ellipse at 50% 80%,#3e2e28,#101216 75%);padding:12px;min-height:95px;text-align:center;margin-top:12px;border:1px solid #3d4652}.lyric-overlay{position:fixed;z-index:8500;left:6%;right:6%;bottom:10%;text-align:center;pointer-events:none;line-height:1.4;overflow-wrap:anywhere;filter:drop-shadow(0 2px 3px #0008);--lyric-beat:1}.lyric-overlay[hidden],.lyric-listener[hidden],.lyric-host[hidden]{display:none!important}.lyric-overlay.lyric-middle{bottom:39%}.lyric-overlay.lyric-scatter{bottom:26%;text-align:left}.lyric-current{transform:rotate(var(--lyric-angle,0deg)) scale(var(--lyric-beat));transform-origin:center;white-space:pre-wrap}.lyric-old{font-size:.65em;line-height:1.2}.lyric-translation{font-size:.56em;opacity:.86;margin-top:5px}.lyric-word{opacity:.30;transition:opacity .15s}.lyric-word.spoken{opacity:1}.lyric-effect-type .lyric-word:not(.spoken){opacity:0}.lyric-effect-rise{animation:lyricRise .45s ease-out}.lyric-effect-fade{animation:lyricFade .5s ease-out}.lyric-effect-slide{animation:lyricSlide .45s ease-out}.lyric-effect-pop{animation:lyricPop .42s ease-out}@keyframes lyricRise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}@keyframes lyricFade{from{opacity:0}to{opacity:1}}@keyframes lyricSlide{from{opacity:0;translate:-28px 0}to{opacity:1;translate:0 0}}@keyframes lyricPop{from{opacity:0;scale:.82}to{opacity:1;scale:1}}.lyric-listener,.lyric-host{position:fixed;z-index:8501;display:flex;gap:6px;align-items:center;background:#151b22e6;border:1px solid #59606b;padding:5px;border-radius:6px;bottom:12px;right:12px}.lyric-host{right:auto;left:12px}.lyric-listener input{width:75px}.lyric-listener button,.lyric-host button{font-size:12px;padding:6px}@media(max-width:650px){.lyric-columns{grid-template-columns:1fr}.lyric-host{bottom:53px}.lyric-overlay{bottom:20%}}@media(prefers-reduced-motion:reduce){.lyric-current{animation:none!important;transform:none!important}.lyric-word{transition:none}}
@@ -607,8 +607,182 @@ body{--gold:#f3cc87;--paper:#e9e4d5;--mist:#a5b3bb;--steel:#33424a;--night:#1018
  #tkScreen:not(.explore) .tkHead .tkOnly,#tkScreen:not(.explore) .tkHead .tkText{padding:6px}
  #tkScreen:not(.explore) .tkConfirm .tkSummary{line-height:1.2}
 }
+</style><style id="jyRenderStyle">
+/* The owner supplies the positioned box. This layer never intercepts map input. */
+.lx-stage {
+  position:absolute;
+  inset:0;
+  isolation:isolate;
+  overflow:hidden;
+  pointer-events:none;
+  user-select:none;
+  text-align:center;
+  color:var(--lx-ink);
+  font-family:var(--lx-face);
+  font-size:var(--lx-size);
+  font-weight:var(--lx-weight);
+  font-style:var(--lx-style);
+  letter-spacing:var(--lx-kern);
+  line-height:1.33;
+  text-shadow:var(--lx-halo);
+  -webkit-text-stroke:var(--lx-stroke);
+  paint-order:stroke fill;
+}
+.lx-stage *, .lx-stage *::before, .lx-stage *::after {
+  pointer-events:none;
+  box-sizing:border-box;
+  paint-order:stroke fill;
+}
+.lx-stage .lx-page {
+  position:absolute;
+  width:max-content;
+  max-width:87%;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  text-wrap:balance;
+  line-break:strict;
+  transform-origin:50% 50%;
+}
+.lx-stage .lx-page.lx-free {max-width:none;white-space:pre}
+.lx-stage .lx-page.lx-roam:not(.lx-free) {max-width:68%}
+.lx-stage .lx-line {transform-origin:center;line-height:1.38}
+.lx-stage .lx-original {unicode-bidi:plaintext}
+.lx-stage .lx-past {
+  opacity:.44;
+  font-size:.66em;
+  margin:0 auto .3em;
+  line-height:1.23;
+  -webkit-text-stroke-width:0;
+  text-shadow:var(--lx-shade);
+}
+.lx-stage .lx-other {
+  font-size:.68em;
+  opacity:.9;
+  margin:.28em auto 0;
+  letter-spacing:.05em;
+  line-height:1.32;
+  font-style:normal;
+  font-weight:500;
+  -webkit-text-stroke-width:0;
+  text-shadow:var(--lx-shade);
+}
+.lx-stage .lx-unit {opacity:.42;transition:opacity 110ms linear}
+.lx-stage .lx-typed .lx-unit {opacity:0}
+.lx-stage .lx-unit.lx-lit {opacity:1}
+.lx-stage .lx-unit.lx-focus {text-shadow:var(--lx-focus)}
+.lx-stage .lx-credit {font-style:normal;line-height:1.2}
+.lx-stage .lx-credit-label {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:1em;
+  font:600 max(10px,.34em)/1.4 "Segoe UI",system-ui,sans-serif;
+  letter-spacing:.28em;
+  color:var(--lx-ink);
+  opacity:.86;
+  margin-bottom:.8em;
+  -webkit-text-stroke-width:0;
+  text-shadow:var(--lx-shade);
+  white-space:nowrap;
+}
+.lx-stage .lx-credit-label::before,.lx-stage .lx-credit-label::after {
+  content:"";
+  height:1px;
+  width:3.5em;
+  background:linear-gradient(90deg,transparent,var(--lx-ink));
+}
+.lx-stage .lx-credit-label::after {transform:scaleX(-1)}
+.lx-stage .lx-credit-title {font-size:.94em}
+.lx-stage .lx-meter {
+  height:.5em;
+  margin-top:.35em;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:.1em;
+}
+.lx-stage .lx-meter span {
+  height:100%;
+  width:max(1px,.05em);
+  background:currentColor;
+  border-radius:2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lx-stage .lx-unit {transition:none}
+}
+
+</style><style>
+#jyStudio,.jy-dock{--gold:#f0c583;--ink:#f2e8d9;--muted:#a9b2b9;--line:#343d46;--base:#10151c;color:var(--ink);background:var(--base);font:14px/1.6 "Microsoft YaHei",system-ui,sans-serif;letter-spacing:.02em;color-scheme:dark}
+#jyStudio{width:min(1130px,97vw);height:min(865px,94dvh);max-width:98vw;max-height:96dvh;border:1px solid #625443;border-radius:20px;padding:0;overflow:hidden;box-shadow:0 24px 100px #000b;margin:auto}
+#jyStudio[open]{display:flex;flex-direction:column}#jyStudio::backdrop{background:#070911cb;backdrop-filter:blur(6px)}
+#jyStudio *,.jy-dock *{box-sizing:border-box}#jyStudio [hidden],.jy-dock[hidden],.jy-layer[hidden],.jy-dock [hidden]{display:none!important}
+#jyStudio .jy-head{height:auto;position:static;display:flex;flex:none;align-items:center;gap:10px;padding:16px 22px;background:linear-gradient(100deg,#202832,#181e26);border-bottom:1px solid var(--line)}
+.jy-brand{display:flex;align-items:center;gap:12px;margin-right:auto;color:var(--gold)}.jy-brand span,.jy-caption{font:10px/1.2 ui-monospace,monospace;letter-spacing:.16em}#jyStudio h2{color:var(--ink);font-size:18px;line-height:1.2;margin:0;padding:0}
+#jyMode{color:#81dec6;font-size:12px}
+#jyStudio .jy-body{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(380px,1fr);min-height:0;flex:1}
+.jy-left,.jy-right{min-width:0;min-height:0;display:flex;flex-direction:column}
+.jy-left{padding:18px;gap:11px;border-right:1px solid var(--line);background:#11171e;overflow:auto}
+#jyMonitor{position:relative;isolation:isolate;overflow:hidden;flex:none;aspect-ratio:2/1;width:100%;max-height:38vh;background:radial-gradient(ellipse at 50% 120%,#38484f 0,#161a26 60%,#0a0d13);border:1px solid #41434a;border-radius:12px}
+#jyBG,#jySample,#jyMeter{position:absolute;inset:0;pointer-events:none}#jyBG{background-position:center;background-size:cover;opacity:.52}
+#jyMeter{display:flex;gap:3px;align-items:center;justify-content:center;opacity:.15;mask-image:linear-gradient(90deg,transparent,black 18% 82%,transparent)}
+#jyMeter i{height:60%;width:3px;flex:1 0 auto;border-radius:5px;background:linear-gradient(#96eed9,#d5bd81);transform:scaleY(.06);transition:transform .09s linear}
+.jy-bug,.jy-caption{position:absolute;left:14px;top:10px;color:#e7d8be;display:flex;align-items:center;gap:8px;font-size:11px;max-width:94%;text-shadow:0 1px 4px #000}
+#jyTrack{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jy-caption{inset:auto 12px 9px auto;font-size:9px;opacity:.55}
+.jy-bug i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#819198}.jy-running i{background:#80e2c2;box-shadow:0 0 10px #80e2c2}
+#jyStudio .jy-row,.jy-dock{display:flex;align-items:center;gap:8px;min-width:0}
+#jyStudio :is(button,select,input,textarea),.jy-dock :is(button,input){border:1px solid #39434e;border-radius:8px;background:#202832;color:var(--ink);font:inherit;font-size:13px;line-height:1.4;padding:8px 10px;margin:0;min-width:0;width:auto;max-width:100%;box-shadow:none}
+#jyStudio button,.jy-dock button{white-space:nowrap;cursor:pointer;min-height:34px}
+#jyStudio :is(button,select):hover,.jy-dock button:hover{border-color:#d5aa70;background:#303742}
+#jyStudio :focus-visible,.jy-dock :focus-visible{outline:2px solid #7fcfba;outline-offset:1px}
+#jyStudio button.jy-gold,#jyStudio button.jy-selected{background:var(--gold);color:#241b12;border-color:var(--gold);font-weight:bold}
+#jyStudio button:disabled{opacity:.42;cursor:default}
+#jyStudio input[type=range],.jy-dock input[type=range]{width:100%;padding:0;border:none;accent-color:var(--gold);height:24px;cursor:pointer}
+#jyStudio #jyMute{margin-left:auto}#jyStudio #jyVol{max-width:19%}
+#jyStudio #jyPlay{min-width:73px}#jyStudio .jy-actions{flex-wrap:wrap}
+#jyStudio time{font:12px ui-monospace,monospace;color:var(--gold)}
+.jy-transport{display:grid;gap:9px}.jy-actions>*{flex:1}
+#jyStudio small,#jyStudio p,#jyStatus,#jyTotal,#jyBridgeStatus,#jyStudio .jy-row>span{font-size:12px;color:var(--muted);margin:0;letter-spacing:.02em}
+#jyStudio #jyStatus{min-height:19px;color:#9dd8c9;overflow-wrap:anywhere}#jyStudio #jyStatus.jy-error{color:#ffa994}
+#jyCueHeader{padding-top:10px;border-top:1px solid var(--line)}#jyTotal{margin-right:auto}
+#jyCues{min-height:90px;overflow:auto;flex:1;scrollbar-width:thin}
+#jyStudio #jyCues button,#jyStudio #jyMatches button{display:flex;align-items:baseline;gap:10px;text-align:left;width:100%;border:none;background:transparent;color:#a8b4c1;padding:7px 8px;white-space:normal;overflow-wrap:anywhere}
+#jyStudio #jyCues button:hover,#jyStudio #jyMatches button:hover{background:#1f2932}#jyStudio #jyCues .jy-current{background:#3a3329;color:#ffdfa5}
+#jyStudio nav{padding:10px 14px 0;gap:0;background:#171e26;border-bottom:1px solid var(--line);flex:none}
+#jyStudio nav button{flex:1;border:0;border-bottom:2px solid transparent;border-radius:0;color:#aab7c1;background:transparent;padding:10px 4px}
+#jyStudio nav button[aria-selected=true]{color:var(--gold);border-color:var(--gold)}
+#jyStudio section{display:flex;flex-direction:column;overflow:auto;gap:13px;padding:18px;scrollbar-width:thin;background:none;border:none;margin:0}
+#jyStudio section>*{flex-shrink:0}#jyStudio section .jy-row{flex-wrap:wrap}#jyStudio section .jy-row>strong{margin-right:auto}
+#jyStudio section :is(textarea,select,input:not([type=checkbox],[type=range])){background:#0d1219;width:100%;padding:9px;border-color:#343e4b}
+#jyStudio section .jy-row>select,#jyStudio .jy-row>label{flex:1;min-width:95px}
+#jyStudio textarea{resize:vertical;min-height:74px;line-height:1.7;font:13px/1.65 Consolas,monospace}
+#jyStudio label{display:flex;flex-direction:column;align-items:stretch;gap:5px;font-size:12px;color:#c7cdd4;margin:0;min-width:0}
+#jyStudio label.jy-check{flex-direction:row;align-items:center;gap:7px;font-size:13px;padding:4px 0}
+#jyStudio input[type=checkbox]{width:16px;height:16px;padding:0;accent-color:var(--gold)}
+#jyStudio #jyStyle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+#jyStudio #jyStyle output{float:right;color:var(--gold);font:12px/1.7 monospace}
+#jyStudio #jyStyle input[type=color]{height:34px;padding:3px}
+#jyStudio h3{font-size:14px;color:var(--gold);margin:4px 0;grid-column:1/-1;padding-top:10px;border-top:1px solid #343943}
+#jyColors button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px}#jyColors i{width:10px;height:10px;display:inline-block;border-radius:50%}
+#jyMatches{max-height:135px;overflow:auto;background:#191f26;border-radius:10px}
+.jy-layer{position:fixed;pointer-events:none;inset:0;z-index:8510;overflow:hidden}.hrOn .jy-layer{bottom:9vh}
+.jy-dock{position:fixed;z-index:8520;left:50%;transform:translateX(-50%);bottom:max(env(safe-area-inset-bottom),13px);border:1px solid #63594b;box-shadow:0 4px 18px #0007;padding:5px 7px;border-radius:12px;max-width:95vw;opacity:.9;gap:5px}
+.jy-dock button{font-size:12px;padding:5px 10px;min-height:28px}.jy-dock span{color:#f5d8a6;font-size:12px;max-width:22vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cg-screen .jy-dock{bottom:60px}
+#jyStudio.jy-drop{outline:2px dashed var(--gold);outline-offset:-6px}
+@media(max-width:860px){
+ #jyStudio{height:96dvh;max-height:96dvh}#jyStudio .jy-body{display:block;overflow:auto}
+ #jyStudio .jy-head{padding:10px;gap:6px}#jyStudio .jy-brand{gap:7px}#jyStudio .jy-brand svg{width:28px}#jyStudio .jy-brand h2{font-size:16px}
+ #jyMode,.jy-brand span{display:none}#jyStudio .jy-left{padding:10px;gap:7px;border-right:none;overflow:visible}#jyStudio #jyCues{flex:auto;height:112px}
+ #jyStudio .jy-right{overflow:visible}#jyStudio section{padding:12px;overflow:visible}
+ #jyStudio :is(button,select){font-size:12px;padding:7px}#jyStudio .jy-row{gap:5px}
+ #jyStudio #jyPlay{min-width:48px}#jyStudio #jyVol{max-width:15%}#jyStudio nav{position:sticky;top:0;z-index:4}
+ .jy-dock span{display:none}.jy-dock button{padding:4px 7px}.hrOn .jy-dock{bottom:7px}
+}
+@media(max-width:420px){#jyTotal{font-size:10px}#jyStudio #jyCueHeader strong{font-size:12px}#jyStudio #jyCueHeader button{font-size:11px}}
+
+
 </style></head><body>
-<header><div class="brand"><span class="logo">界</span><div>界域 <small>TRPG STUDIO / V0.9 · 联机探索 · 地图工坊</small></div></div><div id="roomLabel">本地工作室</div><span id="connection" class="badge">未连接</span><button id="saveCredential" hidden>保存私人凭证</button><button id="leave" hidden>退出房间</button></header>
+<header><div class="brand"><span class="logo">界</span><div>界域 <small>TRPG STUDIO / V0.10.0 · 联机探索 · 地图工坊</small></div></div><div id="roomLabel">本地工作室</div><span id="connection" class="badge">未连接</span><button id="saveCredential" hidden>保存私人凭证</button><button id="leave" hidden>退出房间</button></header>
 <main id="landing"><section class="intro"><div class="eyebrow">VIRTUAL TABLETOP / SCENE BUILDER</div><h1>让故事<br>成为一处可游玩的世界。</h1><p>无需安装 Python。直接在浏览器编辑地图、编排事件并测试模组。V0.4 Cloud 工作室：战术桌面、模组工坊、角色管理和演出预览。云端房间与本地模组编辑分离。</p></section><section class="login"><h2>创建本地工作室</h2><label>模组名称<input id="roomName" value="遗失的档案"></label><label>GM 昵称<input id="gmName" value="主持人"></label><button class="primary" id="create">新建示例模组</button><button id="blankProject" style="margin-top:8px">新建空白模组</button><button id="resume" hidden>继续本地存档</button><hr><label>导入模组存档 JSON<input id="importSnapshot" type="file" accept=".json,application/json"></label><p class="muted">浏览器自动保存可能受容量限制。请经常导出 JSON 备份。</p><div hidden><h2>加入房间</h2><label>房间编号<input id="joinRoom"></label><label>邀请口令<input id="joinCode"></label><label>玩家昵称<input id="playerName" value="调查员"></label><button id="join">加入冒险</button><label>恢复私人凭证（JSON）<input type="file" id="restoreCredential" accept="application/json,.json"></label><p class="muted">房间凭证保存在当前浏览器。不同玩家请使用不同浏览器配置文件。</p></div></section></main>
 <main id="workspace" hidden><aside id="left"><div class="sectionhead">场景 <span>SCENES</span></div><div id="scenes"></div><div id="gmScenes"><div class="row"><input id="sceneName" placeholder="新场景名称"><button id="newScene">＋</button></div><div class="row"><label>宽<input type="number" id="sceneW" value="16" min="4" max="60"></label><label>高<input type="number" id="sceneH" value="10" min="4" max="60"></label></div><button id="publishScene" class="primary full">切换运行场景</button></div><div class="sectionhead">成员 <span>PARTY</span></div><div id="members"></div><div id="invitePanel" hidden><div class="sectionhead">私人邀请</div><label>房间编号<input id="inviteRoom" readonly></label><label>口令<input id="inviteCode" readonly></label><button id="copyInvite" class="full">复制邀请信息</button><p class="muted">请保存口令；刷新可恢复本机凭证。</p></div><div class="sectionhead">角色记录</div><div id="characters"></div><button id="newChar" class="primary full">＋ 新建人物卡</button><div class="sectionhead">模组工坊 <span>WORKSHOP</span></div><button id="duplicateScene" class="full">复制当前场景及事件</button><button id="v2Import" class="full">导入存档</button></aside>
 <section id="center"><div class="topbar"><div class="tabs"><button id="mapTab" class="active">战术桌面</button><button id="eventTab">事件工坊</button><button id="circleTab">人物卡 / 规则</button><button id="assetTab">素材库</button><button id="stageTab">演出预览</button></div><div class="row compact"><span id="sceneStatus" class="muted"></span><button id="zoomOut">−</button><button id="zoomIn">＋</button></div></div><div id="mapPanel"><div id="tools" class="toolbar"><button data-tool="select" class="active">选择 / 移动</button><button data-tool="wall">墙</button><button data-tool="floor">地板</button><button data-tool="water">水域</button><button data-tool="erase">擦除</button><button data-tool="fog">迷雾格</button><button data-tool="token">放置棋子</button><button data-tool="object">放置物品</button><button data-tool="measure">测距</button><button data-tool="range">圆形范围</button><button data-tool="pan">平移</button></div><div id="v2MapBar" class="toolbar"><button id="bgImport">导入底图</button><input hidden id="bgFile" type="file" accept="image/png,image/jpeg,image/gif,image/webp"><label>每格 <input id="metersPerTile" type="number" min="0.1" max="1000" step="0.1" value="2"> 米</label><label>范围 <input id="rangeM" type="number" min="0.1" max="1000" step="0.1" value="6"> 米</label><label class="check"><input id="gridToggle" type="checkbox" checked> 网格</label><button id="clearMeasure">清除标记</button><button id="playerPreview">玩家视角</button><button id="fitMap">适配</button></div><div class="mapviewport" id="mapViewport"><div id="map" class="map"></div></div><div class="mapfoot"><span id="mapHelp">选择棋子后点击目标格移动，或拖拽移动。</span><span id="coords">—</span></div></div>
@@ -930,7 +1104,7 @@ document.addEventListener('keydown',e=>{if(document.body.classList.contains('tkO
 const isoRender=render;render=function(){isoRender();if(isoMode){for(let k of ['tools','v2MapBar','v3Bar'])$(k).hidden=true}};
 const isoExit=logout;logout=function(){isoRun++;isoWalking=false;isoPath=[];isoMode=false;isoKey='';for(let n of isoNodes.values())n.remove();isoNodes.clear();isoExit()};
 
-// V0.9: one-click room creation using existing server-verified ST credentials.
+// V0.10.0: one-click room creation using existing server-verified ST credentials.
 (function quickRooms(){
  const credentialKey='jieyu-room-cloud-v1', nameKey='jieyu-last-room-name-v1', nickKey='jieyu-player-nickname-v1', historyKey='jieyu-room-history-v1', hostNameKey='jieyu-host-name-v1';
  const get=k=>{try{return localStorage.getItem(k)}catch{return null}}, put=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}}, del=k=>{try{localStorage.removeItem(k)}catch{}};
@@ -1002,7 +1176,72 @@ function lyricParse(raw){
  rows.sort((a,b)=>a.t-b.t);if(!rows.length)throw Error('未找到带时间戳的 LRC 字幕');return rows;
 }
 function lyricNumber(v,min,max,def){v=Number(v);return Number.isFinite(v)?Math.max(min,Math.min(max,v)):def}
-function lyricStyle(s={}){const color=(v,d)=>/^#[0-9a-f]{6}$/i.test(v||'')?v:d;return {color:color(s.color,'#f7e6bc'),glow:color(s.glow,'#d99548'),stroke:color(s.stroke,'#18121c'),size:lyricNumber(s.size,18,96,42),outline:lyricNumber(s.outline,0,4,1),glowSize:lyricNumber(s.glowSize,0,36,15),spacing:lyricNumber(s.spacing,0,12,2),offset:lyricNumber(s.offset,-10,10,0),angle:lyricNumber(s.angle,0,20,5),history:Math.round(lyricNumber(s.history,0,3,1)),position:['bottom','middle','scatter'].includes(s.position)?s.position:'bottom',effect:['fade','rise','type','slide','pop'].includes(s.effect)?s.effect:'rise',font:['sans','serif','mono'].includes(s.font)?s.font:'serif',precise:s.precise!==false,bold:s.bold!==false,beat:!!s.beat};}
+const jyDefaults={
+ color:'#fffeef',stroke:'#d8a523',shadow:'#000000',glow:'#d8a523',size:36,outline:.5,glowSize:4,glowAlpha:82,spacing:5,
+ history:0,angle:10,position:'scatter',effect:'smart',font:'sans',bold:true,italic:false,beat:true,shadowOn:true,
+ wrap:true,perspective:true,trail:true,tiltX:5,tiltY:30,shake:2,speed:143,emphasis:80,threshold:60,mode:'both',tracking:'word',intro:true,offset:0
+};
+const jySchema=[
+'排版与入场',['tracking','跟随精度',{line:'整句',word:'逐词',char:'逐字'}],['mode','语言',{both:'原文 + 译文',original:'只看原文',translation:'优先译文'}],
+['position','位置',{bottom:'底部居中',middle:'舞台中央',scatter:'分散飘浮'}],['effect','入场',{smart:'智能入场',rise:'上浮',fade:'淡入',slide:'侧滑',type:'打字',pop:'弹入'}],
+['font','字体',{sans:'微软雅黑 / 黑体',serif:'宋体 / 衬线',mono:'等宽'}],['history','保留历史句',0,3,1],['size','字号',18,96,1],['spacing','字距',0,12,1],
+['offset','延后（秒）',-10,10,.05],['angle','散布角度',0,25,1],['bold','粗体'],['italic','斜体'],['wrap','自动换行'],['intro','前奏与间奏卡'],
+'颜色与光晕',['color','文字','color'],['stroke','描边','color'],['glow','光晕','color'],['shadow','阴影','color'],['outline','描边粗细',0,4,.5],['glowSize','光晕半径',0,36,1],['glowAlpha','光晕亮度',0,100,1],['shadowOn','阴影'],
+'空间与节奏',['perspective','透视'],['trail','跳转残影'],['tiltX','纵向倾角',0,25,1],['tiltY','横向倾角',0,45,1],['shake','颤动强度',0,8,.25],['speed','颤动速度',40,240,1],['beat','音量驱动字效'],['emphasis','强调比例',0,100,1],['threshold','触发阈值',0,95,1]
+];
+function lyricStyle(input){
+ const s=input||{},v={...jyDefaults};
+ for(const item of jySchema){
+  if(typeof item==='string')continue;
+  const [k,,type,max]=item;
+  if(s[k]==null)continue;
+  if(type==='color'){if(typeof s[k]==='string'&&/^#[0-9a-f]{6}$/i.test(s[k]))v[k]=s[k]}
+  else if(typeof type==='number')v[k]=lyricNumber(s[k],type,max,v[k]);
+  else if(typeof type==='object'){if(typeof s[k]==='string'&&Object.hasOwn(type,s[k]))v[k]=s[k]}
+  else v[k]=!!s[k];
+ }
+ if(!s.tracking&&s.precise===false)v.tracking='line';
+ v.history=Math.round(v.history);v.precise=v.tracking!=='line';return v
+}
+function jyConvertConfig(cfg){
+ const s=cfg?.settings;
+ if(!s||typeof s.text_color!=='string')throw Error('请选择 LimbusLyric 的 lyric_config.json');
+ return lyricStyle({color:s.text_color,glow:s.glow_color,stroke:s.outline_color||s.stroke_color,shadow:s.shadow_color,
+ font:/宋体|serif/i.test(s.font_family)?'serif':/等宽|consolas/i.test(s.font_family)?'mono':'sans',
+ size:s.font_size,spacing:s.spacing,angle:Math.max(Math.abs(+s.angle_min),Math.abs(+s.angle_max)),
+ outline:s.outline_enabled===false?0:s.stroke_width,glowSize:s.glow_enabled===false?0:s.glow_size,
+ glowAlpha:s.glow_alpha,shadowOn:s.shadow_enabled,wrap:s.horizontal_wrap,bold:s.font_bold,italic:s.font_italic,
+ trail:s.seek_trail_enabled,shake:s.shake_intensity,speed:s.shake_speed,perspective:s.perspective_enabled,
+ tiltX:s.persp_x_strength,tiltY:s.persp_y_strength,emphasis:s.audio_emphasis_typographic_scale_pct,
+ threshold:s.audio_emphasis_trigger_threshold_pct,beat:s.audio_emphasis_enabled,mode:s.trans_only?'translation':'both',
+ history:Math.max(0,Number(s.visible_subtitle_count)-1),effect:s.entrance_effect,
+ tracking:s.precise_tracking_enabled===false?'line':s.precise_display_mode==='char'?'char':'word',
+ intro:s.intro_display_mode!=='none',offset:Number(s.delay)/1000})
+}
+function jyTime(t,exact=false){
+ let n=Math.round(100*Math.max(0,Number(t)||0));const pair=x=>String(x).padStart(2,'0');
+ return pair(Math.floor(n/6000))+':'+pair(Math.floor(n/100)%60)+(exact?'.'+pair(n%100):'')
+}
+function jyNormalize(text){
+ const lines=text.replace(/^\uFEFF/,'').replace(/\r/g,'');
+ if(/^\s*(?:\d+:)?\d{2}:\d{2}[.,]\d+\s*-->/m.test(lines)){
+  return lines.split(/\n\s*\n/).map(chunk=>{
+   const m=chunk.match(/^(?:(\d+):)?(\d\d):(\d\d)[.,](\d+)\s*-->.*\n([\s\S]*)/m);
+   return m?'['+jyTime(+(m[1]||0)*3600 + +m[2]*60 + +m[3] + Number('0.'+m[4]),true)+']'+m[5].replace(/<[^>]*>/g,'').trim().replace(/\n+/g,' '):''
+  }).filter(Boolean).join('\n')
+ }
+ return lines.replace(/^\[(\d+),\d+\](.*)$/gm,(_,start,words)=>'['+jyTime(+start/1000,true)+']'+words.replace(/\((\d+),\d+(?:,\d+)?\)/g,(_,t)=>'<'+jyTime(+t/1000,true)+'>'))
+}
+function jyData(raw,translation=''){
+ const main=String(raw||'').trim(),tr=String(translation||'').trim();
+ return {rows:main?lyricParse(main):[],translations:tr?lyricParse(tr):[]}
+}
+function jyAt(list,t){
+ let l=0,r=list.length;
+ while(l<r){const k=(l+r)>>1;if(list[k].t<=t)l=k+1;else r=k}
+ return l-1
+}
+
 function lyricAudioUrl(raw){if(!raw)return '';if(typeof raw!=='string'||raw.length>2048)throw Error('音频地址无效');let u;try{u=new URL(raw)}catch{throw Error('请使用直接音频 HTTPS 地址')}if(u.protocol!=='https:'||u.username||u.password||!u.hostname.includes('.')||u.hostname==='localhost')throw Error('仅接受无账号密码的公开 HTTPS 音频地址');return u.href;}
 function lyricPosition(b,now=Date.now()){return Math.max(0,b.position+(b.playing?Math.max(0,now-b.anchor)/1000:0));}
 function lyricAction(project,a,p){const s=project.state;if(project.me?.role!=='gm')throw Error('仅 ST 可以控制歌词演出');if(a==='lyric_stop'){delete s.lyricBroadcast;return true}if(a==='lyric_play'){
@@ -1010,37 +1249,853 @@ function lyricAction(project,a,p){const s=project.state;if(project.me?.role!=='g
  s.lyricBroadcast={id:id(),raw,translation,title:String(p.title||'').slice(0,100),audio:lyricAudioUrl(p.audio),style:lyricStyle(p.style),position:lyricNumber(p.position,0,86400,0),playing:true,anchor:Date.now()+1500};return true;
  }let b=s.lyricBroadcast;if(!b)throw Error('当前没有字幕演出');if(a==='lyric_pause'){b.position=lyricPosition(b);b.playing=false;b.anchor=Date.now();return true}if(a==='lyric_resume'){b.anchor=Date.now()+1000;b.playing=true;return true}if(a==='lyric_seek'){b.position=lyricNumber(p.position,0,86400,0);b.anchor=Date.now()+(b.playing?1000:0);return true}throw Error('未知歌词操作');}
 
-(function lyricStudio(){
- const beforeApply=localApply;localApply=function(p,a,d){return a.startsWith('lyric_')?lyricAction(p,a,d):beforeApply(p,a,d)};
- const key='jieyu-lyric-presets-v1';let presets={};try{presets=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{};
- const overlay=el('div',undefined,'lyric-overlay');overlay.hidden=true;overlay.setAttribute('aria-live','off');document.body.append(overlay);
- let audio=document.createElement('audio');audio.preload='auto';audio.volume=.65;let enabled=false,active=null,preview=null,rows=[],translations=[],last='',frame=0,renderId='',mediaSrc='',audioCtx=null,analyser=null,source=null,level=0,audioSyncAt=0,audioPending=false,beatBlocked=false;
- const ctl=el('div',undefined,'lyric-listener');ctl.hidden=true;const unlock=button('启用音乐',async()=>{enabled=true;unlock.textContent='音乐已启用';await syncAudio(true)});const mute=button('静音',()=>{audio.muted=!audio.muted;mute.textContent=audio.muted?'取消静音':'静音'});const vol=el('input');vol.type='range';vol.min=0;vol.max=100;vol.value=65;vol.title='本地音量';vol.setAttribute('aria-label','本地音量');vol.oninput=()=>audio.volume=+vol.value/100;ctl.append(unlock,mute,vol);document.body.append(ctl);
- const panel=el('dialog',undefined,'lyric-panel');document.body.append(panel);panel.append(el('h2','Limbus 风格 · 动态歌词工坊'),el('p','导入有权使用的 LRC 或自制剧情字幕。公开 HTTPS 音频直链可同步播放；不填则只广播字幕。','muted'));
- const columns=el('div',undefined,'lyric-columns'),media=el('section'),styles=el('section');columns.append(media,styles);panel.append(columns);
- let title=field(media,'曲名 / 演出名称','text',''),url=field(media,'音频直链（可选）','url',''),file=field(media,'导入本地 LRC','file','');file.accept='.lrc,.txt';let raw=field(media,'LRC 时间轴（支持 <mm:ss.xx> 逐字标记）','textarea','[00:00.00]夜色降临。\n[00:04.00]<00:04.00>灯火<00:04.70>渐渐<00:05.50>亮起。\n[00:09.00]新的旅程开始。');raw.rows=8;let trans=field(media,'翻译 / 第二字幕轨（可选）','textarea','');trans.rows=4;file.onchange=async()=>{if(file.files[0]){if(file.files[0].size>200000){toast('文件过大');return}raw.value=await file.files[0].text()}};
- const fields={};const f=(k,l,t,v,o)=>fields[k]=field(styles,l,t,v,o);let defaults=lyricStyle();f('font','字体','select',defaults.font,[['serif','衬线'],['sans','黑体'],['mono','等宽']]);f('color','文字色','color',defaults.color);f('glow','光晕色','color',defaults.glow);f('stroke','描边色','color',defaults.stroke);for(const [k,l,min,max,step] of [['size','字号',18,96,1],['outline','描边',0,4,.5],['glowSize','发光强度',0,36,1],['spacing','字距',0,12,1],['offset','时间偏移（正值延后）',-10,10,.1],['angle','随机倾斜',0,20,1],['history','保留历史句数',0,3,1]]){let i=f(k,l,'number',defaults[k]);i.min=min;i.max=max;i.step=step}f('position','字幕布局','select','bottom',[['bottom','底部居中'],['middle','舞台中央'],['scatter','分散飘浮']]);f('effect','入场动画','select','rise',[['rise','上浮'],['fade','淡入'],['slide','侧滑'],['type','打字机'],['pop','弹入']]);f('precise','精准逐字（无时间标记则逐行）','checkbox',true);f('bold','粗体','checkbox',true);f('beat','音乐节奏字效（需音源允许跨域）','checkbox',false);
- function styleNow(){return lyricStyle(Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.type==='checkbox'?v.checked:v.value])))}
- function applyStyle(s){s=lyricStyle(s);for(let [k,v] of Object.entries(fields)){if(v.type==='checkbox')v.checked=!!s[k];else v.value=s[k]}}
- const presetRow=el('div',undefined,'lyric-buttons'),presetSelect=el('select');presetSelect.setAttribute('aria-label','样式预设');function refreshPresets(){presetSelect.replaceChildren(new Option('选择本地预设',''));for(let k of Object.keys(presets))presetSelect.add(new Option(k,k))}refreshPresets();presetSelect.onchange=()=>{if(presets[presetSelect.value])applyStyle(presets[presetSelect.value])};presetRow.append(presetSelect,button('保存样式',()=>{let n=prompt('预设名称',title.value||'舞台字幕');if(!n?.trim())return;n=n.trim().slice(0,60);presets[n]=styleNow();try{localStorage.setItem(key,JSON.stringify(presets));refreshPresets();presetSelect.value=n;toast('已保存样式')}catch{toast('浏览器无法保存预设')}}),button('删除',()=>{let n=presetSelect.value;if(n&&confirm('删除此预设？')){delete presets[n];try{localStorage.setItem(key,JSON.stringify(presets))}catch{}refreshPresets()}}));styles.append(presetRow);
- const monitor=el('div',undefined,'lyric-monitor');monitor.append(el('div','字幕预览','muted'));const sample=el('div','夜色降临。','lyric-sample');monitor.append(sample);panel.append(monitor);function refreshSample(){let s=styleNow();sample.style.cssText=css(s);sample.textContent=(()=>{try{return lyricParse(raw.value)[0].text}catch{return '请输入带时间戳的字幕'}})()}panel.addEventListener('input',refreshSample);
- function css(s){return `color:${s.color};font-family:${{serif:'Georgia,serif',sans:'system-ui,sans-serif',mono:'monospace'}[s.font]};font-size:clamp(18px,${s.size/12}vw,${s.size}px);font-weight:${s.bold?700:400};letter-spacing:${s.spacing}px;-webkit-text-stroke:${s.outline}px ${s.stroke};paint-order:stroke fill;text-shadow:0 2px 5px #000,0 0 ${s.glowSize}px ${s.glow};`}
- const seek=field(panel,'跳转位置（秒）','number','0');seek.min=0;seek.max=86400;seek.step=.1;const info=el('p','','muted');panel.append(info);let row=el('div',undefined,'lyric-buttons');panel.append(row);
- function payload(){let p={raw:raw.value,translation:trans.value,title:title.value,audio:lyricAudioUrl(url.value.trim()),style:styleNow(),position:lyricNumber(seek.value,0,86400,0)};lyricParse(p.raw);if(p.translation)lyricParse(p.translation);return p}
- async function command(a,p={}){try{if(!gm())throw Error('仅 ST 可操作');if(a==='lyric_play')p=payload();preview=null;if(await action(a,p)){sync();toast(a==='lyric_stop'?'歌词演出已结束':'歌词控制已发送');if(a==='lyric_play'&&panel.open)panel.close()}}catch(e){toast(e.message)}}
- row.append(button('本地试播',()=>{try{let p=payload();preview={...p,id:'preview-'+Date.now(),anchor:Date.now(),playing:true};sync();if(panel.open)panel.close()}catch(e){toast(e.message)}}),button('广播给全体 PL',()=>command('lyric_play'),'primary'),button('暂停',()=>command('lyric_pause')),button('继续',()=>command('lyric_resume')),button('跳转',()=>command('lyric_seek',{position:+seek.value})),button('结束广播',()=>command('lyric_stop'),'danger'),button('关闭',()=>panel.close()));
- const launch=button('动态歌词',open,'primary');launch.hidden=true;$('stageTab').parentElement.append(launch);const cgLaunchLyric=button('歌词控制',open);cgBar.append(cgLaunchLyric);
- function open(){if(!gm())return;preview=null;sync();let b=packet?.state.lyricBroadcast;if(b){title.value=b.title;url.value=b.audio;raw.value=b.raw;trans.value=b.translation||'';applyStyle(b.style);seek.value=lyricPosition(b).toFixed(1)}refreshSample();if(!panel.open)panel.showModal()}
- const compact=el('div',undefined,'lyric-host');compact.hidden=true;compact.append(button('歌词设置',open),button('暂停',()=>command('lyric_pause')),button('继续',()=>command('lyric_resume')),button('结束',()=>{if(preview){preview=null;sync()}else command('lyric_stop')}));document.body.append(compact);
- function mount(){let parent=cgScreen.open?cgScreen:document.body;for(let n of [overlay,ctl,compact])if(n.parentElement!==parent)parent.append(n)}
- function sync(){mount();let b=preview||packet?.state.lyricBroadcast||null;active=b;if(!b){overlay.hidden=ctl.hidden=compact.hidden=true;audio.pause();if(mediaSrc){audio.removeAttribute('src');audio.load();mediaSrc=''}renderId='';last='';overlay.replaceChildren();return}let k=(session?.room||'local')+':'+b.id;if(k!==renderId){renderId=k;try{rows=lyricParse(b.raw);translations=b.translation?lyricParse(b.translation):[]}catch{rows=[];translations=[]}last='';overlay.replaceChildren()}overlay.hidden=false;ctl.hidden=!b.audio;compact.hidden=!gm();cgLaunchLyric.hidden=!gm();syncAudio();if(!frame)frame=requestAnimationFrame(tick)}
- function resetMedia(b,allowBeat){const old=audio,volume=old.volume,muted=old.muted;old.pause();old.removeAttribute('src');old.load();if(audioCtx){try{source?.disconnect();analyser?.disconnect();audioCtx.close().catch(()=>{})}catch{}}audioCtx=analyser=source=null;audio=document.createElement('audio');audio.preload='auto';audio.volume=volume;audio.muted=muted;if(allowBeat)audio.crossOrigin='anonymous';mediaSrc=b.audio+'|'+allowBeat;audio.addEventListener('loadedmetadata',()=>syncAudio());audio.addEventListener('error',()=>{if(allowBeat&&active?.audio===b.audio){beatBlocked=true;resetMedia(b,false);unlock.textContent='已关闭跨域节奏字效，音乐重试';syncAudio()}else{enabled=false;unlock.textContent='音频不可用，点击重试'}});audio.src=b.audio;}
- async function syncAudio(user=false){let b=active;if(!b?.audio){audio.pause();return}if(!enabled){unlock.textContent='启用音乐';return}if(!user&&audioPending)return;if(user&&mediaSrc!==b.audio+'|false')beatBlocked=false;let useBeat=b.style.beat&&!beatBlocked;if(mediaSrc!==b.audio+'|'+useBeat)resetMedia(b,useBeat);if(user&&useBeat&&!audioCtx){try{audioCtx=new AudioContext();source=audioCtx.createMediaElementSource(audio);analyser=audioCtx.createAnalyser();analyser.fftSize=256;source.connect(analyser);analyser.connect(audioCtx.destination)}catch{analyser=null}}if(audioCtx?.state==='suspended'&&user)try{await audioCtx.resume()}catch{}let target=lyricPosition(b);if(Number.isFinite(audio.duration)&&Math.abs(audio.currentTime-target)>.8)audio.currentTime=Math.min(target,audio.duration);if(b.playing&&Date.now()>=b.anchor){if(audio.paused&&!audio.ended){audioPending=true;try{await audio.play();unlock.textContent='音乐已启用'}catch{enabled=false;unlock.textContent='点击启用音乐'}finally{audioPending=false}}}else audio.pause()}
- function findRow(list,t){let lo=0,hi=list.length;while(lo<hi){let m=(lo+hi)>>1;if(list[m].t<=t)lo=m+1;else hi=m}return lo-1}
- function tick(){frame=0;if(!active)return;let b=active,s=b.style,t=lyricPosition(b)-s.offset,idx=findRow(rows,t),j=findRow(translations,t),r=rows[idx];let next=rows[idx+1]?.t??Infinity;let visible=r&&t-r.t<Math.min(12,next-r.t+1);let sig=visible?`${idx}:${j}:${renderId}`:'blank';if(sig!==last){last=sig;overlay.replaceChildren();overlay.className='lyric-overlay lyric-'+s.position;overlay.style.cssText=css(s);if(visible){for(let h=s.history;h>0;h--){let old=rows[idx-h];if(old&&t-old.t<14){let n=el('div',old.text,'lyric-old');n.style.opacity=String(.38/h);overlay.append(n)}}let n=el('div',undefined,'lyric-current lyric-effect-'+s.effect);n.style.setProperty('--lyric-angle',(s.position==='scatter'?Math.sin(idx*31.7)*s.angle:0)+'deg');if(s.position==='scatter'){n.style.marginLeft=(Math.sin(idx*1.9)*22+22)+'%';n.style.maxWidth='70%'}if(s.precise&&r.words.length){for(let w of r.words){let span=el('span',w.text,'lyric-word');span.dataset.time=w.t;n.append(span)}}else if(s.effect==='type'){let units=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(r.text)].map(x=>x.segment):[...r.text];for(let [i,unit] of units.entries()){let span=el('span',unit,'lyric-word');span.dataset.time=r.t+i*.035;n.append(span)}}else n.textContent=r.text;overlay.append(n);let tr=translations[j];if(tr&&Math.abs(tr.t-r.t)<2)overlay.append(el('div',tr.text,'lyric-translation'))}}
- for(let w of overlay.querySelectorAll('.lyric-word'))w.classList.toggle('spoken',t>=Number(w.dataset.time));if(analyser&&s.beat){let a=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(a);level=level*.85+a.reduce((x,y)=>x+y,0)/a.length/255*.15;overlay.style.setProperty('--lyric-beat',String(1+level*.09))}else overlay.style.setProperty('--lyric-beat','1');if(panel.open)info.textContent='当前播放 '+Math.max(0,t).toFixed(1)+' 秒 · '+(b.playing?'播放中':'暂停');if(enabled&&b.audio&&Date.now()-audioSyncAt>500){audioSyncAt=Date.now();syncAudio()}frame=requestAnimationFrame(tick)}
- const renderBefore=render;render=function(){renderBefore();launch.hidden=!gm();cgLaunchLyric.hidden=!gm();sync()};const exitBefore=logout;logout=function(){preview=null;active=null;audio.pause();audio.removeAttribute('src');mediaSrc='';overlay.hidden=ctl.hidden=compact.hidden=true;overlay.replaceChildren();last=renderId='';if(frame)cancelAnimationFrame(frame);frame=0;if(panel.open)panel.close();launch.hidden=true;exitBefore();mount()};
+// A caller-driven subtitle surface. Only the active verse owns a timing cursor.
+function createLyricStage(root) {
+  const doc = root.ownerDocument, win = doc.defaultView;
+  const reduced = win.matchMedia('(prefers-reduced-motion: reduce)');
+  function node(kind, text) {
+    const n = doc.createElement('div');
+    n.className = 'lx-' + kind;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  const stage = node('stage');
+  stage.setAttribute('aria-hidden', 'true');
+  const empty = [];
+  const defaults = {
+    color:'#fffeef', stroke:'#d8a523', shadow:'#000000', glow:'#d8a523',
+    size:28, outline:.5, glowSize:4, glowAlpha:82, spacing:5,
+    history:0, angle:10, position:'middle', effect:'smart', font:'sans',
+    bold:true, italic:false, beat:true, shadowOn:true, wrap:true,
+    perspective:true, trail:true, tiltX:5, tiltY:30, shake:2, speed:143,
+    emphasis:80, threshold:60, mode:'both', tracking:'line', intro:true
+  };
+  const keys = Object.keys(defaults);
+  const faces = {
+    sans:'"Microsoft YaHei","PingFang SC",system-ui,sans-serif',
+    serif:'Georgia,"Songti SC","SimSun",serif',
+    mono:'Consolas,"Microsoft YaHei UI",monospace'
+  };
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const limit = (v, n) => String(v ?? '').slice(0, n);
+  const cn = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/u;
+  const range = (seed, x) => Math.sin((seed + 1) * 43.327 + x * 17.23);
+  let words, letters;
+  if (typeof Intl.Segmenter === 'function') {
+    words = new Intl.Segmenter('zh',{granularity:'word'});
+    letters = new Intl.Segmenter('zh',{granularity:'grapheme'});
+  }
+  function split(text, byLetter) {
+    const segmenter = byLetter ? letters : words;
+    if (!segmenter) return byLetter || cn.test(text) ? Array.from(text) : text.match(/\S+\s*|\s+/g) || [];
+    const chunks = [];
+    for (const m of segmenter.segment(text)) {
+      if (chunks.length && (byLetter ? /^\s+$/.test(m.segment) : !m.isWordLike))
+        chunks[chunks.length-1] += m.segment;
+      else chunks.push(m.segment);
+    }
+    return chunks;
+  }
+  function indexAt(list, time) {
+    let lo = 0, hi = list.length;
+    while (lo < hi) {
+      const k = (lo + hi) >> 1;
+      if (list[k].t <= time) lo = k + 1;
+      else hi = k;
+    }
+    return lo - 1;
+  }
+  // A paired same-time LRC is also valid input when there is no second file.
+  function pair(i, rows, translations) {
+    const src = rows[i];
+    if (!translations.length && i > 0 && rows[i-1].t === src.t)
+      return [rows[i-1], src];
+    const j = indexAt(translations, src.t);
+    const prev = translations[j], next = translations[j+1];
+    const best = !prev || (next && next.t - src.t < src.t - prev.t) ? next : prev;
+    if (!best) return [src];
+    const gap = Math.abs(best.t - src.t);
+    if (gap > 1.5 || [rows[i-1], rows[i+1]].some(n => n && Math.abs(n.t - best.t) < gap)) return [src];
+    return [src, best];
+  }
+  function timedUnits(row, start, end, tracking, typeOnly) {
+    const tags = row.words?.length && !typeOnly ? row.words : [{t:row.t,text:row.text}];
+    const parts = [];
+    const byLetter = tracking === 'char' || typeOnly;
+    const shift = start - row.t;
+    let remaining = 300;
+    for (let i=0; i<tags.length && remaining>0; i++) {
+      const text = limit(tags[i].text, remaining);
+      remaining -= text.length;
+      const items = !byLetter && row.words?.length ? [text] : split(text, byLetter);
+      const a = Math.max(start, tags[i].t + shift, parts.at(-1)?.t ?? start);
+      const b = Math.max(a, tags[i+1] ? tags[i+1].t + shift : end);
+      const span = typeOnly ? Math.min(b-a, 1.65, items.length*.052)
+        : tags[i+1] ? b-a : Math.min((b-a)*.88, Math.max(.32, text.length*.31));
+      for (let k=0; k<items.length; k++)
+        parts.push({t:a + span*k/items.length, text:items[k]});
+    }
+    return parts;
+  }
+  let current = null, relic = null, s = {}, stamp = '', width = 0, height = 0;
+  let resize = true, strength = 0;
+  const observer = new win.ResizeObserver(() => { resize = true; });
+  function theme() {
+    const mult = Math.sqrt(clamp(Math.min(width/740, height/440), .2, 1));
+    const color = k => /^#[0-9a-f]{6}$/i.test(s[k]) ? s[k] : defaults[k];
+    const shade = s.shadowOn ? '0 2px 4px ' + color('shadow') : '0 0 transparent';
+    const alpha = Math.round(clamp(+s.glowAlpha, 0, 100)*2.55).toString(16).padStart(2,'0');
+    const glow = color('glow') + alpha;
+    const radius = s.glowSize*mult;
+    const halo = radius ? shade + ',0 0 ' + radius + 'px ' + glow : shade;
+    const focus = radius ? halo + ',0 0 ' + (radius*1.6) + 'px ' + glow : shade;
+    const css = {
+      ink:color('color'), face:faces[s.font] || faces.sans,
+      size:Math.max(12,s.size*mult)+'px', weight:s.bold ? '700' : '400',
+      style:s.italic ? 'italic' : 'normal', kern:s.spacing*mult+'px',
+      stroke:s.outline*mult+'px '+color('stroke'), shade, halo, focus
+    };
+    for (const [k,v] of Object.entries(css)) stage.style.setProperty('--lx-'+k,v);
+  }
+  function place(c) {
+    const w = c.page.offsetWidth, h = c.page.offsetHeight;
+    if (!w || !h) return;
+    const seed = c.seed;
+    const scattered = s.position === 'scatter' && !c.card;
+    const flat = reduced.matches || c.card;
+    const tilt = !flat && s.perspective;
+    const rz = flat ? 0 : s.angle*range(seed, 1);
+    const rx = tilt ? s.tiltX*range(seed, 2) : 0;
+    const ry = tilt ? s.tiltY*range(seed, 3) : 0;
+    // Fit the projected corners before offsetting the caption from centre.
+    const depth = Math.max(600, Math.max(w,h)*2);
+    const sin = a => Math.abs(Math.sin(a*Math.PI/180));
+    const cos = a => Math.abs(Math.cos(a*Math.PI/180));
+    const k = depth/(depth - (w*sin(ry)+h*sin(rx)*cos(ry))*.5);
+    const u = (w*cos(ry)+h*sin(rx)*sin(ry))*k;
+    const v = h*cos(rx)*k;
+    const rw = u*cos(rz)+v*sin(rz), rh = v*cos(rz)+u*sin(rz);
+    const bleed = Math.min(22, Math.min(width,height)*.07) + (+s.shake || 0);
+    const reserve = s.beat && !flat ? 1+.0013*s.emphasis : 1;
+    const fit = Math.max(.01, Math.min(1,(width-2*bleed)/(rw*reserve),(height-2*bleed)/(rh*reserve)));
+    const dx = rw*fit*reserve/2 + bleed, dy = rh*fit*reserve/2 + bleed;
+    const x = width*(.5+(scattered ? range(seed,4)*.26 : 0));
+    const y = height*(s.position==='bottom' ? .81 : scattered ? .49+range(seed,5)*.245 : .5);
+    const a = c.page.style;
+    a.left = clamp(x, dx, width-dx)+'px';
+    a.top = clamp(y, dy, height-dy)+'px';
+    a.transform = 'translate(-50%,-50%) perspective('+depth+'px) rotateZ('+rz+'deg) rotateY('+ry+'deg) rotateX('+rx+'deg) scale('+fit+')';
+  }
+  function retire(seeking) {
+    if (!current) return;
+    const page = current.page;
+    current = null;
+    if (!seeking || !s.trail || reduced.matches || !page.animate) {
+      page.remove();
+      return;
+    }
+    relic?.remove();
+    relic = page;
+    const old = page.animate([{opacity:.33,translate:'0 0'},{opacity:0,translate:'0 -18px'}],
+      {duration:320,easing:'ease-out',fill:'forwards'});
+    old.onfinish = () => {page.remove(); if (relic===page) relic=null};
+  }
+  function makeLine(c, rows, translations, i, end) {
+    const [original, translation] = pair(i, rows, translations);
+    const main = s.mode==='translation' && translation ? translation : original;
+    const text = limit(main.text,300);
+    const nodeMain = node('original');
+    let prev = i - 1;
+    const old = [];
+    while (prev>=0 && old.length<s.history && c.start-rows[prev].t<16) {
+      const now = rows[prev].t;
+      if (now < c.start) {
+        const [src,tr] = pair(prev,rows,translations);
+        const p = node('past',limit((s.mode==='translation' && tr ? tr : src).text,300));
+        p.style.opacity = .44/(1+old.length*.8);
+        old.unshift(p);
+      }
+      while (prev>=0 && rows[prev].t===now) prev--;
+    }
+    c.page.append(...old);
+    c.effect = s.effect==='smart' ? (cn.test(text) ? 'rise' : 'slide') : s.effect;
+    if (s.tracking!=='line' || c.effect==='type') {
+      c.parts = timedUnits(main,c.start,end,s.tracking,s.tracking==='line');
+      c.cursor = -1;
+      if (c.effect==='type') nodeMain.classList.add('lx-typed');
+      for (const u of c.parts) {
+        const span = doc.createElement('span');
+        span.className = 'lx-unit';
+        span.textContent = u.text;
+        nodeMain.append(span);
+        u.el = span;
+      }
+    } else nodeMain.textContent = text;
+    c.line.append(nodeMain);
+    if (s.mode==='both' && translation) c.line.append(node('other',limit(translation.text,300)));
+  }
+  function makeCredit(c,title,kind) {
+    c.effect = 'fade';
+    c.line.classList.add('lx-credit');
+    c.line.append(node('credit-label',kind));
+    if (title) c.line.append(node('credit-title',limit(title,100)));
+    const meter = node('meter');
+    c.bars = Array.from({length:11},()=>{
+      const bar = doc.createElement('span');
+      meter.append(bar);
+      return bar;
+    });
+    c.line.append(meter);
+  }
+  function track(c,time) {
+    if (!c.parts) return;
+    const p = indexAt(c.parts,time), old = c.cursor;
+    if (p===old) return;
+    if (old>=0) c.parts[old].el.classList.remove('lx-focus');
+    for (let k=Math.min(p,old)+1; k<=Math.max(p,old); k++)
+      c.parts[k].el.classList.toggle('lx-lit',k<=p);
+    if (p>=0) c.parts[p].el.classList.add('lx-focus');
+    c.cursor=p;
+  }
+  function animate(c,time,level,playing) {
+    track(c,time);
+    const motion = !reduced.matches;
+    const t = time*(s.speed/100);
+    const power = motion && playing ? strength : 0;
+    const pulse = power*s.emphasis*.0013;
+    const tremor = motion && !c.card && playing ? s.shake*(.38+power*.62) : 0;
+    const dx = (Math.sin(t*13.4)+Math.cos(t*23.2))*.5*tremor;
+    const dy = Math.sin(t*19.2)*tremor*.65;
+    const age = Math.max(0,time-c.start);
+    const fraction = motion && playing && !c.instant ? Math.min(1,age*(s.speed/100)/.43) : 1;
+    const ease = (1-fraction)**3;
+    let x=dx, y=dy, z=1+pulse;
+    if (c.effect==='rise') y+=ease*18;
+    if (c.effect==='slide') x+=ease*(c.seed%2 ? 29 : -29);
+    if (c.effect==='pop') z*=1-.21*ease+.035*Math.sin(Math.PI*fraction);
+    const opacity = c.effect==='type' ? 1 : .15 + .85*(1-ease);
+    const transform = 'translate('+x.toFixed(2)+'px,'+y.toFixed(2)+'px) scale('+z.toFixed(3)+')';
+    if (c.transform!==transform) c.line.style.transform = c.transform = transform;
+    if (c.opacity!==opacity) c.line.style.opacity = c.opacity = opacity;
+    if (c.bars && c.barTime!==Math.floor(t*18)) {
+      c.barTime = Math.floor(t*18);
+      c.bars.forEach((bar,k) => {
+        const v = motion && playing ? Math.sin(k*1.87+t*3.7) : Math.sin(k*1.87);
+        const amp = s.beat && level ? .4+level : .85;
+        bar.style.transform='scaleY(' + Math.min(1,.18+v*v*.78*amp).toFixed(2) + ')';
+      });
+    }
+  }
+  function draw({rows=empty, translations=empty, time=0, style={}, level=0, title='', playing=true, seeking=false}) {
+    if (!stage.parentNode) {
+      root.append(stage);
+      observer.observe(stage);
+      resize = true;
+    }
+    const nextStamp = keys.map(k=>style[k]??defaults[k]).join('|') + reduced.matches;
+    const changed = stamp!==nextStamp;
+    if (changed) {
+      s = Object.fromEntries(keys.map(k=>[k,style[k]??defaults[k]]));
+      stamp=nextStamp;
+    }
+    if (resize) {width=stage.clientWidth;height=stage.clientHeight}
+    if (!width || !height) return;
+    if (resize || changed) theme();
+    const i=indexAt(rows,time);
+    const r=rows[i], next=rows[i+1]?.t??Infinity;
+    const start = r?.t ?? 0;
+    const end = r ? Math.min(next, Math.max(start+9,(r.words?.at(-1)?.t ?? start)+2)) : 0;
+    const card = !r ? (rows.length ? '前奏' : '纯音乐') : time>=end ? '间奏' : '';
+    if (card && (!s.intro || (!rows.length && !title) || (r && (!isFinite(next) || next-time<.35 && !current?.card || time-end>18)))) {
+      retire(seeking);
+      resize=false;
+      return;
+    }
+    const rebuild = changed || !current || current.rows!==rows || current.trans!==translations ||
+      current.seed!==i || current.card!==card || (card && current.title!==title);
+    if (rebuild) {
+      retire(seeking);
+      const page=node('page'), line=node('line');
+      if (!s.wrap) page.classList.add('lx-free');
+      if (s.position==='scatter' && !card) page.classList.add('lx-roam');
+      const c = current = {page,line,rows,trans:translations,seed:i,card,title,start:card ? end : start,instant:seeking || !playing};
+      if (card) makeCredit(c,title,card);
+      else makeLine(c,rows,translations,i,end);
+      page.append(line);
+      stage.append(page);
+    }
+    if (resize || rebuild) place(current);
+    resize = false;
+    const threshold = s.threshold/100;
+    const amp = s.beat && playing ? clamp((level-threshold)/(1-threshold),0,1) : 0;
+    strength = seeking || !playing || !s.beat ? 0 : strength+(amp-strength)*(amp>strength?.52:.17);
+    animate(current,time,level,playing);
+  }
+  function clear() {
+    observer.disconnect();
+    stage.replaceChildren();
+    stage.remove();
+    current = relic = null;
+    stamp = '';
+    strength = 0;
+  }
+  return {draw, clear};
+}
 
+const jyLyrics=(()=>{
+ const apply=localApply;
+ localApply=(p,a,d)=>a.startsWith('lyric_')?lyricAction(p,a,d):apply(p,a,d);
+ const panel=el('dialog');panel.id='jyStudio';panel.setAttribute('aria-label','暮钟歌词台');panel.innerHTML="<header class=\"jy-head\">\n <div class=\"jy-brand\"><svg viewBox=\"0 0 44 44\" width=\"39\" height=\"39\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"22\" cy=\"22\" r=\"20\"/><path d=\"M8 22h4l3-7 4 16 5-22 4 20 3-7h5\"/></svg><div><span>JIEYU　/　ON AIR</span><h2>暮钟歌词台</h2></div></div>\n <span id=\"jyMode\">本机预览</span><button id=\"jyPip\">悬浮歌词</button><button id=\"jyClose\" aria-label=\"关闭歌词台\">✕</button>\n</header>\n<div class=\"jy-body\">\n <div class=\"jy-left\">\n  <div id=\"jyMonitor\">\n   <div id=\"jyBG\"></div><div id=\"jyMeter\" aria-hidden=\"true\"></div>\n   <div id=\"jySample\"></div>\n   <div class=\"jy-bug\"><i></i><span id=\"jyTrack\">暮钟 · 夜邮</span></div>\n   <div class=\"jy-caption\">J Y　 /　 S T E R E O</div>\n  </div>\n  <div class=\"jy-transport\">\n   <div class=\"jy-row\"><time id=\"jyNow\">00:00</time><input type=\"range\" id=\"jySeek\" min=\"0\" max=\"20\" step=\".01\" value=\"0\" aria-label=\"播放进度\"><time id=\"jyEnd\">00:20</time></div>\n   <div class=\"jy-row\">\n    <button id=\"jyBack\" title=\"倒退 5 秒\">−5s</button><button class=\"jy-gold\" id=\"jyPlay\">试播</button><button id=\"jyFwd\" title=\"快进 5 秒\">+5s</button><button id=\"jyStop\">停止</button>\n    <button id=\"jyMute\">静音</button><input type=\"range\" id=\"jyVol\" min=\"0\" max=\"100\" value=\"65\" aria-label=\"音量\">\n   </div>\n   <div class=\"jy-row jy-actions\"><button id=\"jyShow\">在页面上显示</button><button id=\"jySend\" class=\"jy-gold\">广播给全房</button><button id=\"jyReturn\" hidden>返回房间播放</button></div>\n   <div id=\"jyStatus\" role=\"status\"></div>\n  </div>\n  <div id=\"jyCueHeader\" class=\"jy-row\"><strong>歌词时间轴</strong><span id=\"jyTotal\"></span><button id=\"jyStamp\">打点到当前行</button><button id=\"jyExport\">导出 LRC</button></div>\n  <div id=\"jyCues\" aria-label=\"歌词时间轴\"></div>\n </div>\n <div class=\"jy-right\">\n  <nav class=\"jy-row\" aria-label=\"歌词台设置\"><button data-page=\"song\">音源与歌词</button><button data-page=\"look\">字效</button><button data-page=\"follow\">播放器跟随</button></nav>\n  <section data-sheet=\"song\">\n   <div class=\"jy-row\"><label>曲名<input id=\"jyTitle\" maxlength=\"100\" value=\"暮钟 · 夜邮\"></label><label>歌手<input id=\"jyArtist\" maxlength=\"80\" placeholder=\"选填\"></label></div>\n   <div class=\"jy-row\"><button id=\"jyPick\" class=\"jy-gold\">载入音频 / 歌词</button><button id=\"jyDemo\">示例</button><button id=\"jyClearAudio\">移除音频</button></div>\n   <input id=\"jyFiles\" type=\"file\" multiple hidden accept=\"audio/*,.lrc,.txt,.srt,.vtt,.yrc,.json,.mp3,.wav,.m4a,.flac,.ogg\">\n   <small id=\"jyFileInfo\">可同时选音频与同名 LRC，也可拖入文件。音频只在本机播放。</small>\n   <label>房间同步音频 · 可选<input id=\"jyURL\" type=\"url\" placeholder=\"公开 HTTPS 音频直链\"></label>\n   <div class=\"jy-row\"><button id=\"jySearch\">查找在线歌词</button><small>向 LRCLIB 发送曲名、歌手</small></div>\n   <div id=\"jyMatches\" hidden></div>\n   <div class=\"jy-row\"><strong>原文</strong><span>支持逐字 LRC</span><button id=\"jyAlign\">纯文本转时间轴</button></div>\n   <textarea id=\"jyRaw\" rows=\"6\" aria-label=\"原文歌词\" spellcheck=\"false\" placeholder=\"[00:01.00]第一行歌词\"></textarea>\n   <div class=\"jy-row\"><strong>译文</strong><button id=\"jyPickTr\">载入译文</button><button id=\"jyTrAlign\">对齐原文</button></div>\n   <input type=\"file\" id=\"jyTrFile\" accept=\".txt,.lrc,.srt,.vtt,.yrc\" hidden>\n   <textarea rows=\"3\" id=\"jyTr\" aria-label=\"译文歌词\" spellcheck=\"false\" placeholder=\"粘贴译文后可按行对齐原文\"></textarea>\n   <small>单击时间轴跳转，双击选中原文行。播放时选中原文并打点，时间戳会写入当前行。</small>\n  </section>\n  <section data-sheet=\"look\" hidden>\n   <div id=\"jyColors\" class=\"jy-row\"></div>\n   <div class=\"jy-row\"><select id=\"jyPresets\" aria-label=\"本机样式\"></select><button id=\"jySave\">保存</button><button id=\"jyRemove\">删除</button><button id=\"jyReset\">重置</button></div>\n   <div class=\"jy-row\"><button id=\"jyImportCfg\">导入 LimbusLyric 配置</button><button id=\"jyImg\">预览背景</button><button id=\"jyNoImg\">清除</button></div>\n   <input id=\"jyConfig\" hidden type=\"file\" accept=\".json\"><input id=\"jyBackground\" hidden type=\"file\" accept=\"image/jpeg,image/png,image/webp\">\n   <small>可选择本机的 lyric_config.json。仅读取歌词外观和预设，不上传文件。</small>\n   <div class=\"jy-row\"><button id=\"jyKeep\">记住本曲字效</button><button id=\"jyRelease\">移除本曲字效</button></div>\n<div class=\"jy-row\"><label class=\"jy-check\"><input type=\"checkbox\" id=\"jyRandColor\">切歌随机配色</label><label class=\"jy-check\"><input type=\"checkbox\" id=\"jyRandFont\">切歌随机字体</label></div>\n<div id=\"jyStyle\"></div>\n  </section>\n  <section data-sheet=\"follow\" hidden>\n   <h3>跟随 Windows 音乐进度</h3>\n   <p>在 Windows 上运行配套工具 <b>Start.cmd</b>，在这里粘贴本次连接码。跟随使用系统媒体会话，播放器需提供曲名和播放进度。</p>\n   <label>本机连接码<input id=\"jyBridgeKey\" type=\"password\" autocomplete=\"off\" placeholder=\"仅连接本机，关闭后失效\"></label>\n   <label>播放器<select id=\"jyPlayer\"><option value=\"auto\">当前媒体会话</option><option value=\"netease\">网易云音乐</option><option value=\"qq\">QQ 音乐</option><option value=\"kugou\">酷狗音乐</option></select></label>\n   <div class=\"jy-row\"><button id=\"jyConnect\" class=\"jy-gold\">开始跟随</button><span id=\"jyBridgeStatus\">未连接</span></div>\n   <p>首次连接时，浏览器可能询问是否允许访问本地网络。跟随时，请在原播放器中暂停或跳转。网页不会录制系统声音。</p>\n   <h3>本机歌词库</h3>\n   <div class=\"jy-row\"><button id=\"jyLibraryBtn\">载入歌词或缓存</button><button id=\"jyForget\">清空</button></div>\n   <input id=\"jyLibrary\" type=\"file\" accept=\".lrc,.srt,.vtt,.yrc,.json\" multiple hidden>\n   <select id=\"jyLibList\" aria-label=\"已导入的歌词\"><option value=\"\">暂无歌词</option></select>\n   <small>选择多份 LRC 或 LimbusLyric 的 auto_lyric_cache_v1.json。文件选择框中可输入 %LOCALAPPDATA%\\LimbusLyric 打开目录。切歌时优先匹配本机曲库，关闭网页后清空。</small>\n   <label class=\"jy-check\"><input type=\"checkbox\" id=\"jyAuto\">缺词时自动用曲名、歌手查询 LRCLIB</label>\n   <div class=\"jy-row\"><label>跟随延迟（毫秒）<input type=\"number\" id=\"jyDelay\" value=\"0\" min=\"-10000\" max=\"10000\" step=\"50\"></label><button id=\"jyBind\">使用编辑区歌词</button></div>\n   <small>本机跟随只显示在你的设备上。向一键联机房间广播时，仅分享当前曲名和字幕，切歌自动停止分享。</small>\n  </section>\n </div>\n</div>\n";document.body.append(panel);
+ const layer=el('div',undefined,'jy-layer'),dock=el('div',undefined,'jy-dock');
+ layer.hidden=dock.hidden=true;document.body.append(layer,dock);
+ const surface=createLyricStage(layer),sample=createLyricStage($('jySample'));
+ const title=$('jyTitle'),artist=$('jyArtist'),raw=$('jyRaw'),tr=$('jyTr'),url=$('jyURL'),seek=$('jySeek'),play=$('jyPlay'),cues=$('jyCues'),presets=$('jyPresets');
+ const demoText='[00:00.00]<00:00.00>钟声<00:00.85>穿过<00:01.56>雨幕。\n[00:03.25]末班车停在空荡的站台。\n[00:07.15]一封没有地址的信，\n[00:10.50]会不会也有抵达的那天？\n[00:15.20]灯亮了。';
+ const demoTr='[00:00.00]Bells ring through the rain.\n[00:03.25]The last train waits at an empty platform.\n[00:07.15]A letter with no address…\n[00:10.50]Will it ever arrive?\n[00:15.20]The lights come on.';
+ const storage='jieyu-lyric-presets-v1', read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
+ const saved=new Map(Object.entries(read(storage,{}))),fields={},library=new Map(),activeColors={
+  '通用':['#fffeef','#d8a523','#d8a523'],'心碎':['#b223cb','#991eaf','#b223cb'],'指令':['#00ffff','#00aaff','#00aaff']};
+ const say=(v,bad=false)=>{$('jyStatus').textContent=v;$('jyStatus').classList.toggle('jy-error',bad)};
+ const safe=fn=>async(...args)=>{try{await fn(...args)}catch(e){say(e.message||'操作失败',true);if(!panel.open)toast(e.message)}};
+ const bind=(k,fn)=>$(k).onclick=safe(fn);
+ let room=null,bus=null,preview=null,active=null,data={rows:[],translations:[]},draft=jyData(''),style=lyricStyle(read('jieyu-lx-style',jyDefaults)),
+   cursor=0,drag=false,lastCue=-2,frame=0,frameWin=window,pip=null,pipStage=null,pipRoot=null,hasSeek=false,screenOn=true,recall=null,
+   timer=0,audioURL='',imageURL='',duration=0,audio=null,engine=null,analyser=null,fft=null,level=0,muted=false,allowed=false,mediaKey='',playingPromise=null,failedMedia='',audioFallback='',lastAttempt=0;
+ let linked=false,linkTimer=0,linkEpoch=0,trackKey='',linkState=null,followSharing=false,lastPoll=0,anticipate=0,searchSeq=0;
+ const party=()=>!!bus?.online,canSend=()=>bus?bus.online&&bus.host:!!(gm()&&remoteMode);
+ const local=()=>!!preview,controls=()=>local()||!active||canSend();
+ const shownPos=()=>active?lyricPosition(active):cursor;
+ const controller=button('歌词台',open),dockState=el('span'),dockPlay=button('暂停',safe(toggle)),dockStop=button('停止',safe(stop)),dockEnable=button('启用音乐',safe(unlock)),dockHide=button('隐藏',()=>{screenOn=!screenOn;updateControls();schedule()});
+ dock.append(controller,dockState,dockPlay,dockStop,dockEnable,dockHide);
+ const launch=button('动态歌词',open,'primary'),cgBtn=button('歌词控制',open);
+ launch.hidden=true;$('stageTab').parentElement.append(launch);cgBar.append(cgBtn);
+ const meters=Array.from({length:63},()=>{let i=el('i');$('jyMeter').append(i);return i});
+ const showPage=which=>{
+  panel.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.page===which)));
+  panel.querySelectorAll('[data-sheet]').forEach(b=>b.hidden=b.dataset.sheet!==which)
+ };
+ for(const b of panel.querySelectorAll('[data-page]'))b.onclick=()=>showPage(b.dataset.page);showPage('song');
+ function showPresets(){
+  presets.replaceChildren(new Option('本机预设',''));for(const name of saved.keys())presets.add(new Option(name,name))
+ }
+ function store(){localStorage.setItem(storage,JSON.stringify(Object.fromEntries(saved)));showPresets()}
+ for(const [name,[color,stroke,glow]] of Object.entries(activeColors)){
+  const b=button(name,()=>{setStyle({...style,color,stroke,glow,shadow:'#000000'});say('已应用「'+name+'」配色')});
+  const swatch=el('i');swatch.style.cssText='background:'+color+';box-shadow:0 0 9px '+glow;b.prepend(swatch);$('jyColors').append(b)
+ }
+ for(const def of jySchema){
+  if(typeof def==='string'){$('jyStyle').append(el('h3',def));continue}
+  const [k,label,kind,max,step]=def,n=el('label'),text=el('span',label);
+  let i=el(typeof kind==='object'?'select':'input');i.id='jyOpt-'+k;fields[k]=i;
+  n.append(text,i);
+  if(typeof kind==='object')for(const [value,name] of Object.entries(kind))i.add(new Option(name,value));
+  else if(typeof kind==='number'){Object.assign(i,{type:'range',min:kind,max,step});text.append(el('output'))}
+  else if(kind==='color')i.type='color';
+  else{i.type='checkbox';n.className='jy-check';n.prepend(i)}
+  i.oninput=()=>{setStyle({...style,[k]:i.type==='checkbox'?i.checked:i.value});if(active&&!preview)say('字效已在预览中调整，重新广播后对房间生效')};
+  $('jyStyle').append(n)
+ }
+ const perSong=new Map(Object.entries(read('jieyu-lx-song',{})));
+const songID=()=>normalized(title.value)+'|'+normalized(artist.value);
+function rememberSong(keep){
+ if(!title.value.trim())throw Error('请先填写曲名');
+ if(keep)perSong.set(songID(),style);else perSong.delete(songID());
+ localStorage.setItem('jieyu-lx-song',JSON.stringify(Object.fromEntries(perSong)));say(keep?'已记住本曲字效，下次载入时自动应用':'已移除这首曲目的单独设置')
+}
+bind('jyKeep',()=>rememberSong(true));bind('jyRelease',()=>rememberSong(false));
+function songStyle(){
+ if(perSong.has(songID()))return setStyle(perSong.get(songID()),false);
+ const s=lyricStyle(read('jieyu-lx-style',style));
+ if($('jyRandColor').checked)[s.color,s.stroke,s.glow]=Object.values(activeColors)[Math.floor(Math.random()*3)];
+ if($('jyRandFont').checked)s.font=['sans','serif','mono'][Math.floor(Math.random()*3)];
+ setStyle(s,false)
+}
+function setStyle(v,save=true){
+  style=lyricStyle(v);
+  for(const [k,i] of Object.entries(fields)){
+   if(i.type==='checkbox')i.checked=style[k];else i.value=style[k];
+   if(i.type==='range')i.previousSibling.lastChild.textContent=String(+Number(style[k]).toFixed(2))
+  }
+  if(preview)preview.style=style;
+  if(save)try{localStorage.setItem('jieyu-lx-style',JSON.stringify(style))}catch{}
+  schedule()
+ }
+ presets.onchange=()=>{if(saved.has(presets.value))setStyle(saved.get(presets.value))};
+ bind('jySave',()=>{const n=prompt('本机预设名',title.value||'新预设')?.trim().slice(0,50);if(n){saved.set(n,style);store();presets.value=n;say('样式已保存到本机')}});
+ bind('jyRemove',()=>{if(presets.value&&confirm('移除所选预设？')){saved.delete(presets.value);store()}});
+ bind('jyReset',()=>setStyle(jyDefaults));
+ bind('jyImportCfg',()=>$('jyConfig').click());
+ $('jyConfig').onchange=safe(async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  if(f.size>1500000)throw Error('配置文件过大');
+  const cfg=JSON.parse(await f.text()),base=jyConvertConfig(cfg);
+  for(const [n,p] of Object.entries(cfg.presets||{}).slice(0,100)){
+   if(p&&typeof p==='object')saved.set('LL · '+n.slice(0,40),lyricStyle({...base,color:p.text,stroke:p.stroke,shadow:p.shadow,glow:p.glow,outline:p.outline_enabled===false?0:base.outline}))
+  }
+  store();$('jyRandColor').checked=!!cfg.settings.random_color_per_song;$('jyRandFont').checked=!!cfg.settings.random_font_per_song;setStyle(base);say('已导入外观与预设，播放器账号和路径不参与导入。')
+ });
+ bind('jyImg',()=>$('jyBackground').click());bind('jyNoImg',()=>{if(imageURL)URL.revokeObjectURL(imageURL);imageURL='';$('jyBG').style.backgroundImage=''});
+ $('jyBackground').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f||!/^image\/(png|jpeg|webp)$/.test(f.type))return;
+ if(imageURL)URL.revokeObjectURL(imageURL);imageURL=URL.createObjectURL(f);$('jyBG').style.backgroundImage='url("'+imageURL+'")'};
+ function makeCues(d){
+  if(recall===d.rows)return;
+  recall=d.rows;lastCue=-2;let fr=document.createDocumentFragment();
+  for(const [idx,row] of d.rows.entries()){
+   let b=button('',safe(()=>jump(row.t+style.offset)));b.append(el('time',jyTime(row.t,true)),el('span',row.text));
+   b.ondblclick=()=>{let r=raw.value.split('\n').findIndex(l=>l.replace(/<[^>]+>|\[[^\]]+\]/g,'').trim()===row.text);if(r>=0)selectLine(r)};
+   fr.append(b)
+  }
+  cues.replaceChildren(fr);$('jyTotal').textContent=d.rows.length+' 行'
+ }
+ function selectLine(k){const a=raw.value.split('\n'),start=a.slice(0,k).reduce((n,l)=>n+l.length+1,0);raw.focus();raw.setSelectionRange(start,start+(a[k]?.length||0))}
+ function readDraft(){
+  clearTimeout(timer);draft=jyData(raw.value,tr.value);
+  if(preview){data=draft;Object.assign(preview,{raw:raw.value,translation:tr.value,title:title.value,style})}
+  makeCues(draft);schedule();return draft
+ }
+ function fill(a,b=''){raw.value=a;tr.value=b;readDraft()}
+ for(const i of [raw,tr,title])i.oninput=()=>{clearTimeout(timer);timer=setTimeout(safe(readDraft),200)};
+ bind('jyStamp',()=>{
+  const k=raw.value.slice(0,raw.selectionStart).split('\n').length-1,a=raw.value.split('\n');
+  if(!a[k]?.trim())throw Error('请先选一行歌词');
+  a[k]='['+jyTime(shownPos()-style.offset,true)+']'+a[k].replace(/^(\[\d+:\d+(?:[.:]\d+)?\])+/,'');raw.value=a.join('\n');
+  selectLine(Math.min(k+1,a.length-1));readDraft();say('已为第 '+(k+1)+' 行打点')
+ });
+ bind('jyAlign',()=>{
+  const lines=raw.value.trim().split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!lines.length)throw Error('请先粘贴歌词');
+  if(lines.length>1200)throw Error('最多 1200 行');
+  if(lines.some(l=>/^\[\d+:/.test(l))&&!confirm('重新分配所有行的时间戳？'))return;
+  const step=(duration||linkState?.duration||lines.length*4)/lines.length;
+  fill(lines.map((l,i)=>'['+jyTime(i*step,true)+']'+l.replace(/^(\[\d+:\d+(?:[.:]\d+)?\])+/,'')).join('\n'),tr.value);
+  say('已按时长均分，可在原文区逐行打点修正')
+ });
+ bind('jyTrAlign',()=>{
+  const lines=tr.value.trim().split(/\r?\n/).filter(l=>l.trim()),rows=lyricParse(raw.value);
+  if(!tr.value.trim()||rows.length!==lines.length)throw Error('译文需要和原文行数一致（'+rows.length+' 行）');
+  tr.value=lines.map((l,i)=>'['+jyTime(rows[i].t,true)+']'+l.replace(/^\[[^\]]+\]/,'')).join('\n');readDraft();say('译文已按原文时间对齐')
+ });
+ bind('jyExport',()=>{
+  const d=readDraft();if(!d.rows.length)throw Error('请先输入歌词');
+  const out=[raw.value.trim(),tr.value.trim()].filter(Boolean).join('\n');
+  const a=el('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/plain;charset=utf-8'}));a.download=(title.value||'动态歌词').replace(/[\\/:*?"<>|]/g,'_')+'.lrc';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2500)
+ });
+
+
+ const normalized=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]/gu,'');
+ const baseName=name=>name.replace(/\.[^.]+$/,'');
+ function putLibrary(name,who,text,translation=''){
+  if(!name||!text||library.size>=600||!normalized(name))return;
+  try{lyricParse(text);library.set(normalized(name)+'|'+normalized(who),{name,who,text,translation})}catch{}
+ }
+ function refreshList(){
+  const list=$('jyLibList');list.replaceChildren(new Option('本机歌词库 · '+library.size+' 首',''));
+  for(const [k,r] of library)list.add(new Option([r.name,r.who].filter(Boolean).join(' · '),k))
+ }
+ function matchSong(name,who){
+  const n=normalized(name),w=normalized(who);if(!n)return;
+  const exact=library.get(n+'|'+w)||library.get(n+'|')||library.get(w+n+'|')||library.get(n+w+'|');
+  if(exact)return exact;
+  const hits=[...library.values()].filter(r=>normalized(r.name)===n);
+  if(hits.length===1)return hits[0]
+ }
+ function useEntry(r){
+  if(!r)return;
+  if(!linked){title.value=r.name;artist.value=r.who||'';songStyle()}
+  fill(r.text,r.translation);say('已载入「'+r.name+'」')
+ }
+ $('jyLibList').onchange=safe(()=>useEntry(library.get($('jyLibList').value)));
+ async function decode(f){
+  if(f.size>800000)throw Error('单份歌词文件请控制在 800 KB 以内');
+  const buf=await f.arrayBuffer();let text=new TextDecoder().decode(buf);
+  if(text.includes('\uFFFD'))text=new TextDecoder('gb18030').decode(buf);
+  return jyNormalize(text)
+ }
+ async function addCache(f){
+  if(f.size>18000000)throw Error('歌词缓存超过 18 MB');
+  const obj=JSON.parse(await f.text());
+  if(!Array.isArray(obj?.rows))throw Error('请选择 auto_lyric_cache_v1.json，外观配置请在字效页导入');
+  for(const r of obj.rows.slice(0,2000)){
+   const m=r?.value?.provider_meta||{},txt=r?.value?.lyric;
+   if(typeof txt==='string')putLibrary(String(m.matched_song||r.key?.[3]||'').slice(0,160),String(m.matched_artist||r.key?.[4]||'').slice(0,100),jyNormalize(txt))
+  }
+ }
+ function clearAudio(){
+  if(audioURL)URL.revokeObjectURL(audioURL);audioURL='';duration=0;url.value='';$('jyFileInfo').textContent='可拖入音频和歌词。音频只在本机播放。';
+  if(preview){preview.audio='';resetAudio()}
+ }
+ async function files(input,lib=false){
+  const all=Array.from(input).slice(0,600),song=all.find(f=>/^audio\//.test(f.type)||/\.(mp3|m4a|flac|wav|ogg|aac)$/i.test(f.name));
+  if(song&&!lib){
+   if(linked)disconnect();if(preview)endLocal();clearAudio();
+   audioURL=URL.createObjectURL(song);$('jyFileInfo').textContent='本地音频 · '+song.name+'（不发送文件）';
+   const parts=baseName(song.name).split(/\s+-\s+/);artist.value=parts.length>1?parts.shift():'';title.value=parts.join(' - ').slice(0,100);
+   const key=audioURL,probe=new Audio();probe.preload='metadata';
+   probe.onloadedmetadata=()=>{if(key===audioURL){duration=probe.duration||0;schedule()}probe.removeAttribute('src')};probe.src=audioURL;
+   cursor=0;
+  }
+  let first=null,translated='';
+  for(const f of all){
+   if(/\.json$/i.test(f.name)){await addCache(f);continue}
+   if(!/\.(lrc|txt|srt|vtt|yrc)$/i.test(f.name))continue;
+   const text=await decode(f),name=baseName(f.name);
+   if(/[._ -](zh(?:-cn)?|translation|trans|译文|翻译)$/i.test(name)&&!lib){translated=text;continue}
+   first??={name,text};putLibrary(name,'',text)
+  }
+  refreshList();
+  let r=matchSong(title.value,artist.value);
+  if(lib){if(linked&&r)useEntry(r);say('本次会话可用 '+library.size+' 首带时间戳的歌词');return}
+  if(first||translated||song){
+   if(!song&&!linked&&first&&!audioURL)title.value=first.name.slice(0,100);
+   const text=(song&&r?.text)||first?.text||(song?'':raw.value);
+   if(song||first&&!audioURL&&!linked)songStyle();raw.value=text;tr.value=translated||'';
+   if(text&&!/\[\d+:\d+/.test(text))return say('已载入纯文本，请点击「纯文本转时间轴」');
+   readDraft();say(song&&!text?'音频已就绪。可加载同名 LRC 或查找歌词。':'歌词已载入，可试播')
+  }else if(r)useEntry(r);else say('歌词库已更新，请到「播放器跟随」中选曲')
+ }
+ for(const [btn,input,fn] of [['jyPick','jyFiles',f=>files(f)],['jyLibraryBtn','jyLibrary',f=>files(f,true)],['jyPickTr','jyTrFile',async f=>{tr.value=await decode(f[0]);readDraft()}]]){
+  bind(btn,()=>$(input).click());$(input).onchange=safe(async e=>{let f=[...e.target.files];e.target.value='';if(f.length)await fn(f)})
+ }
+ panel.ondragover=e=>{e.preventDefault();panel.classList.add('jy-drop')};
+ panel.ondragleave=()=>panel.classList.remove('jy-drop');panel.ondrop=safe(e=>{e.preventDefault();panel.classList.remove('jy-drop');return files(e.dataTransfer.files)});
+ bind('jyForget',()=>{library.clear();refreshList();say('本机歌词库已清空')});
+ bind('jyClearAudio',clearAudio);bind('jyDemo',()=>{disconnect();endLocal();clearAudio();cursor=0;title.value='暮钟 · 夜邮';artist.value='';fill(demoText,demoTr);say('已载入双语示例')});
+ url.oninput=()=>{if(audioURL&&url.value){const u=url.value;clearAudio();url.value=u}};
+ async function search(auto=false){
+  const q=[title.value.trim(),artist.value.trim()].filter(Boolean).join(' ');if(!q)throw Error('先填写曲名');
+  const seq=++searchSeq,matches=$('jyMatches');matches.hidden=true;matches.replaceChildren();say('正在查询 LRCLIB…');
+  const res=await fetch('https://lrclib.net/api/search?q='+encodeURIComponent(q),{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)});
+  if(!res.ok)throw Error('查词服务暂不可用，可手动导入 LRC');
+  const items=(await res.json()).filter(v=>v.syncedLyrics&&v.syncedLyrics.length<=100000).slice(0,15);
+  if(seq!==searchSeq||q!==[title.value.trim(),artist.value.trim()].filter(Boolean).join(' '))return;
+  if(!items.length)throw Error('没有找到带时间戳的版本，请导入本地歌词');
+  const pick=v=>{let text=jyNormalize(v.syncedLyrics);lyricParse(text);putLibrary(v.trackName,v.artistName,text);refreshList();fill(text);matches.hidden=true;say('已匹配 '+v.trackName+' · '+v.artistName)};
+  if(auto){
+   const candidate=items.find(v=>normalized(v.trackName)===normalized(title.value)&&(!artist.value||normalized(v.artistName)===normalized(artist.value))&&(!linkState?.duration||Math.abs(v.duration-linkState.duration)<5));
+   if(candidate)return pick(candidate)
+  }
+  for(const v of items)matches.append(button(v.trackName+' · '+v.artistName+'　'+jyTime(v.duration),safe(()=>pick(v))));
+  matches.hidden=false;say('请在音源页选择歌词版本')
+ }
+ bind('jySearch',()=>search());
+ function resetAudio(){
+  const old=audio;audio=null;mediaKey='';level=0;playingPromise=null;
+  if(old){old.pause();old.removeAttribute('src');old.load()}
+  if(engine)engine.close().catch(()=>{});engine=analyser=fft=null
+ }
+ function prepare(src,beat){
+  resetAudio();const a=audio=new Audio();mediaKey=src+'|'+beat;
+  a.volume=+$('jyVol').value/100;a.muted=muted;a.preload='auto';
+  if(beat){
+   a.crossOrigin='anonymous';
+   try{engine=new AudioContext();const node=engine.createMediaElementSource(a);analyser=engine.createAnalyser();analyser.fftSize=512;fft=new Uint8Array(analyser.frequencyBinCount);node.connect(analyser);analyser.connect(engine.destination);engine.resume().catch(()=>{})}catch{analyser=null}
+  }
+  a.onloadedmetadata=()=>{if(audio===a)audioSync(true)};
+  a.onended=()=>{if(audio===a&&preview&&!linked){preview.position=a.duration;preview.playing=false;updateControls()}};
+  a.onerror=()=>{
+   if(audio!==a)return;
+   if(beat){audioFallback=src;say('音源不支持节拍分析，切换普通播放');audioSync(true)}
+   else{failedMedia=src;allowed=false;say('音频不可用，请检查链接或重新选择文件',true);updateControls()}
+  };
+  a.src=src
+ }
+ function audioSync(force=false){
+  const a=active,src=a?.audio;
+  if(!src||!allowed){if(audio)audio.pause();return}
+  if(!force&&performance.now()-lastAttempt<220)return;
+  lastAttempt=performance.now();
+  const beat=!!a.style?.beat&&audioFallback!==src;
+  if(mediaKey!==src+'|'+beat)prepare(src,beat);
+  const player=audio,t=lyricPosition(a);
+  if(Number.isFinite(player.duration)&&Math.abs(player.currentTime-t)>(force?.06:.65))player.currentTime=Math.min(t,player.duration);
+  if(!a.playing||a.anchor>Date.now()+20){player.pause();return}
+  if(!playingPromise&&player.paused&&!player.ended){
+   playingPromise=player.play().catch(e=>{if(audio===player&&e.name==='NotAllowedError'){allowed=false;say('请点击启用音乐');updateControls()}}).finally(()=>{if(audio===player)playingPromise=null})
+  }
+ }
+ function unlock(){
+  allowed=true;if(failedMedia){resetAudio();failedMedia=''}if(engine?.state==='suspended')engine.resume().catch(()=>{});audioSync(true);updateControls()
+ }
+ $('jyVol').oninput=()=>{if(audio)audio.volume=+$('jyVol').value/100};
+ bind('jyMute',()=>{if(active?.audio&&!allowed)return unlock();muted=!muted;if(audio)audio.muted=muted;updateControls()});
+ function payload(){
+  const d=readDraft();
+  if(!d.rows.length&&!audioURL&&!url.value.trim()&&!linked)throw Error('请先载入音频或歌词');
+  return {raw:raw.value.trim(),translation:tr.value.trim(),title:title.value.slice(0,100),style,audio:linked?'':lyricAudioUrl(url.value.trim()),position:cursor}
+ }
+ function normalizeBroadcast(b){
+  if(!b)return null;
+  if(typeof b.id!=='string'||b.id.length>100||typeof b.raw!=='string')throw Error('字幕数据无效');
+  jyData(b.raw,b.translation);
+  return {id:b.id,raw:b.raw,translation:String(b.translation||''),title:String(b.title||'').slice(0,100),audio:lyricAudioUrl(b.audio),style:lyricStyle(b.style),
+   anchor:lyricNumber(b.anchor,0,Date.now()+120000,Date.now()),position:lyricNumber(b.position,0,86400,0),playing:!!b.playing}
+ }
+ function setActive(b){
+  const changed=active?.id!==b?.id;
+  active=b;
+  if(changed){
+   data=b?jyData(b.raw,b.translation):draft;surface.clear();if(pipStage)pipStage.clear();hasSeek=true;
+   if(!b?.audio||!mediaKey.startsWith(b.audio+'|'))resetAudio();
+   if(!preview&&b){title.value=b.title;raw.value=b.raw;tr.value=b.translation;url.value=b.audio.startsWith('blob:')?'':b.audio;draft=data;setStyle(b.style,false)}
+   makeCues(data)
+  }
+  if(!b?.playing)audio?.pause();
+  updateControls();audioSync(true);schedule()
+ }
+ function endLocal(){
+  if(!preview)return;
+  preview=null;cursor=0;if(room&&!canSend())allowed=false;setActive(room)
+ }
+ function startAt(t,playing=true){
+  const p=payload();
+  preview={...p,audio:linked?'':audioURL||p.audio,position:t,id:'local-'+id(),anchor:Date.now(),playing};
+  screenOn=true;allowed=true;setActive(preview);
+  if(!linked)say(p.audio||audioURL?'本机播放 · 使用音量滑杆调节':'本机字幕演出 · 不含音频')
+ }
+ async function toggle(){
+  if(linked)throw Error('跟随已开启，请在原播放器中控制');
+  if(!active)return startAt(cursor);
+  if(!preview)return controlRoom(active.playing?'lyric_pause':'lyric_resume');
+  if(!preview.playing&&shownPos()>=timelineEnd()-.04)preview.position=0;
+  else preview.position=lyricPosition(preview);
+  preview.playing=!preview.playing;preview.anchor=Date.now();unlock();schedule()
+ }
+ async function jump(pos){
+  if(linked)throw Error('请在原播放器中跳转');
+  pos=lyricNumber(pos,0,86400,0);hasSeek=true;
+  if(preview){preview.position=pos;preview.anchor=Date.now();audioSync(true)}
+  else if(active)await controlRoom('lyric_seek',{position:pos});
+  else cursor=pos;
+  schedule()
+ }
+ async function stop(){
+  if(linked)disconnect();
+  if(preview){endLocal();return}
+  if(active&&canSend())return controlRoom('lyric_stop');
+  cursor=0;schedule()
+ }
+ bind('jyBack',()=>jump(shownPos()-5));bind('jyFwd',()=>jump(shownPos()+5));bind('jyPlay',toggle);bind('jyStop',stop);
+ seek.oninput=()=>{drag=true;$('jyNow').textContent=jyTime(+seek.value)};
+ seek.onchange=safe(()=>{drag=false;return jump(+seek.value)});seek.onpointercancel=()=>drag=false;
+ bind('jyReturn',()=>{disconnect();endLocal()});
+ bind('jyShow',()=>{if(!active)startAt(cursor);screenOn=true;panel.close();updateControls()});
+ bind('jyClose',()=>panel.close());
+
+
+ // Only time, public audio links, and explicitly broadcast lyric text leave this client.
+ let peerState=null,peerBatch=null,localBacking=null,roomOffset=0;
+ function sendState(to,full=true){
+  if(!bus?.host||!party())return;
+  const b=peerState;
+  const send=payload=>to?to.send(payload):bus.send(payload);
+  if(!b){send({jy:{stop:true}});return}
+  if(!full){send({jy:{id:b.id,position:lyricPosition(b),playing:b.playing,wait:Math.max(0,b.anchor-Date.now())}});return}
+  const text=JSON.stringify(b),token=id(),size=2500,parts=Math.ceil(text.length/size);
+  for(let i=0;i<parts;i++)send({jy:{token,n:i,parts,part:text.slice(i*size,(i+1)*size),sent:Date.now()}})
+ }
+ function receive(msg){
+  if(!bus||bus.host||!msg)return;
+  try{
+   if(msg.stop){peerState=room=null;peerBatch=null;if(!preview)setActive(null);return}
+   if(msg.id){
+    if(msg.id!==peerState?.id)return;
+    Object.assign(peerState,{position:lyricNumber(msg.position,0,86400,0),playing:!!msg.playing,anchor:Date.now()+lyricNumber(msg.wait,0,2000,0)});
+    room=peerState;hasSeek=true;if(!preview)setActive(room);return
+   }
+   if(typeof msg.part!=='string'||msg.part.length>2500||!Number.isInteger(msg.parts)||msg.parts<1||msg.parts>190)return;
+   if(msg.n===0)peerBatch={token:msg.token,n:0,parts:msg.parts,text:''};
+   if(!peerBatch||peerBatch.token!==msg.token||msg.n!==peerBatch.n||peerBatch.parts!==msg.parts)return;
+   peerBatch.text+=msg.part;peerBatch.n++;
+   if(peerBatch.n!==msg.parts)return;
+   const r=JSON.parse(peerBatch.text);peerBatch=null;
+   r.anchor=Date.now()+(r.anchor-msg.sent);
+   room=peerState=normalizeBroadcast(r);screenOn=true;if(!preview){allowed=false;setActive(room)}
+  }catch{say('房间字幕无法读取',true)}
+ }
+ function syncCloud(){
+  launch.hidden=!gm();cgBtn.hidden=!gm();
+  mount();if(bus)return;
+  const cur=packet?.state?.lyricBroadcast||null;
+  if(!cur&&!room)return;
+  if(cur&&room?.id===cur.id&&room.anchor===cur.anchor&&room.playing===cur.playing&&room.position===cur.position)return;
+  try{if(!gm()&&cur?.id!==room?.id)allowed=false;room=normalizeBroadcast(cur);if(!preview)setActive(room)}catch{say('房间字幕格式不受支持',true)}
+ }
+ async function controlRoom(a,p={}){
+  if(!canSend())throw Error('只有房主可以控制广播');
+  if(party()){
+   let state={lyricBroadcast:peerState};
+   lyricAction({state,me:{role:'gm'}},a,p);
+   peerState=state.lyricBroadcast||null;
+   if(a==='lyric_play')peerState.anchor=Date.now()+360;
+   else if(peerState?.playing)peerState.anchor=Date.now()+150;
+   room=peerState;sendState(null,a==='lyric_play');
+   if(!preview)setActive(room&&localBacking?.id===room.id?{...room,audio:localBacking.src}:room);
+   if(!room)localBacking=null
+  }else{
+   if(a==='lyric_play'){
+    p={...p,style:{...p.style,effect:p.style.effect==='smart'?'rise':p.style.effect}};
+   }
+   if(!await action(a,p))throw Error($('toast').textContent||'此云房间未启用歌词广播，请使用一键联机');
+   syncCloud()
+  }
+  updateControls()
+ }
+ bind('jySend',async()=>{
+  if(!canSend())throw Error('先在一键联机中创建房间');
+  if(linked&&followSharing){clearShare();updateControls();say("已停止房间分享，本机继续跟随");return}
+  if(linked&&!party())throw Error('播放器跟随只支持一键联机房间');
+  const p=payload();if(!p.raw)throw Error('广播前请先载入歌词');
+  p.position=shownPos();
+  if(linked&&linkState){
+   peerState={...p,id:id(),position:p.position,playing:preview.playing,anchor:Date.now(),audio:''};followSharing=true;room=peerState;sendState();say('已分享本首字幕 · 切歌即停止');updateControls();return
+  }
+  const src=audioURL;
+  await controlRoom('lyric_play',p);
+  if(src&&room&&!p.audio)localBacking={id:room.id,src};
+  preview=null;screenOn=true;allowed=true;setActive(localBacking?.id===room?.id?{...room,audio:localBacking.src}:room);
+  say(src?'已广播字幕，本地音频仅房主可听':'已广播给房间成员');panel.close()
+ });
+ function clearShare(){
+  if(followSharing){followSharing=false;peerState=room=null;sendState()}
+ }
+ function disconnect(){
+  clearShare();linkEpoch++;clearTimeout(linkTimer);searchSeq++;linked=false;linkState=null;trackKey='';$('jyConnect').textContent='开始跟随';$('jyBridgeStatus').textContent='未连接';
+  if(preview?.external)endLocal();updateControls()
+ }
+ function switchSong(d){
+  clearShare();searchSeq++;trackKey=d.title+'|'+d.artist;title.value=String(d.title||'纯音乐').slice(0,100);artist.value=String(d.artist||'').slice(0,80);
+  songStyle();const entry=matchSong(d.title,d.artist);
+  if(entry)fill(entry.text,entry.translation);
+  else{fill('');say('没有匹配的本地歌词，可手动载入或在线查找。');if($('jyAuto').checked)safe(search)(true)}
+  preview={id:'follow-'+id(),external:true,title:title.value,style,audio:'',raw:raw.value,translation:tr.value,position:d.position,playing:d.playing,anchor:Date.now()};setActive(preview)
+ }
+ async function pollMusic(epoch){
+  if(epoch!==linkEpoch||!linked)return;
+  const key=$('jyBridgeKey').value.trim(),provider=$('jyPlayer').value;
+  let retry=650;
+  try{
+   const r=await fetch('http://127.0.0.1:38179/now?key='+encodeURIComponent(key)+'&player='+provider,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(4500)});
+   if(epoch!==linkEpoch)return;
+   if(r.status===403){disconnect();throw Error('连接码无效，请复制工具窗口中的新码')}
+   const d=await r.json();if(epoch!==linkEpoch)return;
+   if(!d.ok||!Number.isFinite(d.position))throw Error(d.message||'当前播放器没有提供进度');
+   d.position=Math.max(0,d.position-lyricNumber($('jyDelay').value,-10000,10000,0)/1000);
+   linkState=d;
+   if(trackKey!==d.title+'|'+d.artist||!preview?.external)switchSong(d);
+   const delta=Math.abs(shownPos()-d.position),changed=delta>.35||preview.playing!==d.playing;
+   if(changed||!d.playing){preview.anchor=Date.now();preview.position=d.position;preview.playing=!!d.playing;hasSeek=delta>.8}
+   if(followSharing&&peerState&&(changed||Date.now()-lastPoll>5000)){
+    Object.assign(peerState,{position:d.position,anchor:Date.now(),playing:!!d.playing});sendState(null,false);lastPoll=Date.now()
+   }
+   $('jyBridgeStatus').textContent=(d.source||'Windows')+(d.playing?' · 播放中':' · 已暂停');updateControls();schedule()
+  }catch(e){
+   if(epoch!==linkEpoch){if(!linked)say(e.message,true);return}
+   retry=2200;$('jyBridgeStatus').textContent='等待播放';
+   if(preview?.playing){preview.position=shownPos();preview.playing=false;clearShare()}
+   say(e.name==='TypeError'||e.name==='TimeoutError'?'未连上本机工具。请启动 Start.cmd 并允许本地网络访问。':e.message,true);
+  }finally{if(epoch===linkEpoch&&linked)linkTimer=setTimeout(()=>pollMusic(epoch),retry)}
+ }
+ bind('jyConnect',()=>{
+  if(linked)return disconnect();
+  if(!/^[a-f0-9]{32}$/i.test($('jyBridgeKey').value.trim()))throw Error('请填入本机工具显示的 32 位连接码');
+  if(preview)endLocal();if(raw.value&&title.value)putLibrary(title.value,artist.value,raw.value,tr.value);refreshList();
+  linked=true;$('jyConnect').textContent='停止跟随';$('jyBridgeStatus').textContent='连接中';updateControls();pollMusic(++linkEpoch)
+ });
+ bind('jyBind',()=>{if(!title.value||!raw.value.trim())throw Error('先在音源页填写曲名和歌词');readDraft();putLibrary(title.value,artist.value,raw.value,tr.value);refreshList();say('已将当前歌词关联到「'+title.value+'」')});
+ const mode=()=>linked?'Windows 跟随':preview?'本机试播':party()?(bus.host?'房主控制':'房间收听'):room?'房间广播':'本机预览';
+ function mount(){
+  const parent=cgScreen.open?cgScreen:document.body;
+  for(const node of [layer,dock])if(node.parentElement!==parent)parent.append(node)
+ }
+ function updateControls(){
+  mount();const on=!!active,playing=active?.playing,external=linked&&!!preview?.external;
+  layer.hidden=!on||panel.open||!screenOn;dock.hidden=!on||panel.open;
+  dockState.textContent=active?.title||'歌词演出';dockHide.textContent=screenOn?'隐藏':'显示';
+  dockPlay.hidden=!controls()||external;dockStop.hidden=!controls();dockEnable.hidden=!active?.audio||allowed;
+  dockPlay.textContent=playing?'暂停':'继续';dockStop.textContent=external?'断开':'停止';
+  $('jyMode').textContent=mode();$('jyTrack').textContent=title.value||'无标题';
+  $('jyTrack').parentNode.classList.toggle('jy-running',!!playing);
+  play.textContent=on?(playing?'暂停':'继续'):'试播';
+  for(const a of [play,$('jyBack'),$('jyFwd'),seek])a.disabled=!controls()||linked;
+  $('jyStop').disabled=!controls()||(!on&&!linked);$('jySend').hidden=!canSend();
+  $('jySend').textContent=linked?(followSharing?'停止分享':'分享本首字幕'):room?'更新房间广播':'广播给全房';
+  $('jyReturn').hidden=!(room&&preview&&!linked);
+  $('jyMute').textContent=on&&active.audio&&!allowed?'启用音乐':muted?'取消静音':'静音';
+  $('jyShow').textContent=on?'回到页面看歌词':'在页面上试播';
+  if(!screenOn||!on)surface.clear();if(on&&screenOn)schedule();
+ }
+ function timelineEnd(){
+  const d=active?data:draft;
+  return Math.min(86400,Math.max(.2,(linked?linkState?.duration:active?.audio&&Number.isFinite(audio?.duration)?audio.duration:!active?duration:0)||Math.max((d.rows.at(-1)?.t||0)+6,(d.translations.at(-1)?.t||0)+6,10)))
+ }
+ function open(){
+  if(panel.open)return;
+  if(active&&!preview){style=active.style;setStyle(style,false);makeCues(data)}
+  panel.showModal();updateControls();schedule();
+  if(room&&!canSend())say('正在收听房间演出。你可以调整本机音量和显示方式。')
+ }
+ function schedule(){
+  if(frame||(!panel.open&&!active&&!pipStage))return;
+  frameWin=pip&&!pip.closed?pip:window;frame=frameWin.requestAnimationFrame(tick)
+ }
+ function tick(){
+  frame=0;
+  if(!active&&!panel.open&&!pipStage)return;
+  let t=shownPos(),end=timelineEnd();
+  if(preview?.playing&&!linked&&t>=end&&(!preview.audio||audio?.ended)){
+   preview.position=end;preview.playing=false;updateControls();t=end
+  }
+  if(active?.audio)audioSync();
+  if(analyser&&active?.playing&&audio&&!audio.paused){
+   analyser.getByteFrequencyData(fft);let sum=0;
+   for(let i=0;i<64;i++)sum+=fft[i]*fft[i];level=.65*level+.35*Math.min(1,Math.sqrt(sum/64)/160)
+  }else level=0;
+  const renderState={...(active?data:draft),time:t-(active?.style||style).offset,style:active?.style||style,level,title:active?.title||title.value,playing:!!active?.playing,seeking:hasSeek};
+  if(!layer.hidden)surface.draw(renderState);
+  if(pipStage)pipStage.draw(renderState);
+  if(panel.open){
+   sample.draw({...renderState,...draft,time:t-style.offset,style,title:title.value});
+   if(!drag){seek.max=Math.max(end,t);seek.value=t;$('jyNow').textContent=jyTime(t)}
+   $('jyEnd').textContent=jyTime(end);$('jyTrack').textContent=title.value||'无标题';
+   const idx=jyAt(draft.rows,t-style.offset);
+   if(idx!==lastCue){
+    cues.children[lastCue]?.classList.remove('jy-current');lastCue=idx;
+    const n=cues.children[idx];if(n){n.classList.add('jy-current');if(!cues.matches(':hover'))cues.scrollTop+=n.getBoundingClientRect().top-cues.getBoundingClientRect().top-(cues.clientHeight-n.clientHeight)/2}
+   }
+   if(performance.now()>anticipate){anticipate=performance.now()+65;meters.forEach((m,i)=>{const strength=fft&&active?.playing?fft[i]/255:.08+.12*Math.sin(i*.43+t*2.2)**2;m.style.transform='scaleY('+Math.max(.04,strength)+')'})}
+  }
+  hasSeek=false;
+  if(active?.playing||panel.open||pipStage)schedule()
+ }
+ function rerouteFrame(){if(frame){try{frameWin.cancelAnimationFrame(frame)}catch{}frame=0}schedule()}
+ bind('jyPip',async()=>{
+  if(pip&&!pip.closed){pip.focus();return}
+  const win='documentPictureInPicture' in window?await window.documentPictureInPicture.requestWindow({width:760,height:270}):window.open('','_blank','popup,width=760,height=270');
+  if(!win)throw Error('请允许本站打开歌词悬浮窗');
+  pip=win;const doc=win.document;doc.title='暮钟 · 悬浮歌词';
+  const css=doc.createElement('style');css.textContent=$('jyRenderStyle').textContent+'body{margin:0;background:#0b1017;color:white}#pipBox{position:fixed;inset:0}';doc.head.append(css);
+  pipRoot=doc.createElement('div');pipRoot.id='pipBox';doc.body.append(pipRoot);pipStage=createLyricStage(pipRoot);
+  win.addEventListener('pagehide',()=>{pipStage?.clear();pipStage=pip=pipRoot=null;rerouteFrame()},{once:true});rerouteFrame();say('悬浮歌词已打开。可切回地图，或将窗口拖到屏幕边缘。')
+ });
+ panel.onclose=()=>{sample.clear();updateControls();schedule()};
+ function clean(){
+  disconnect();preview=room=peerState=active=localBacking=peerBatch=null;resetAudio();allowed=false;cursor=0;surface.clear();layer.hidden=dock.hidden=true;
+  if(frame){frameWin.cancelAnimationFrame(frame);frame=0}
+  if(pip&&!pip.closed)pip.close();if(panel.open)panel.close();$('jyBridgeKey').value='';launch.hidden=true
+ }
+ function enter(opts){
+  if(active||linked)clean();bus=opts;room=peerState=null;updateControls()
+ }
+ function leave(){clean();bus=null}
+ const renderOld=render;render=function(){renderOld();syncCloud()};
+ const oldLogout=logout;logout=function(){clean();oldLogout();mount()};
+ cgScreen.addEventListener('close',mount);
+ window.addEventListener('pagehide',()=>{if(pip&&!pip.closed)pip.close()});
+ fill(demoText,demoTr);showPresets();setStyle(style,false);say('已载入原创双语示例，点击试播预览字幕。');
+ return {open,enter,leave,sendState,receive,sync:syncCloud}
+})();
+
+
+;(()=>{
 })();
 
 
@@ -2347,7 +3402,7 @@ let forgeMove,forgeLeave,hallEnter,hallStop,hallRefresh;const forgeRects=[
  const normalRender=render;
  render=function(){
   if(active&&packet&&!state().skirmish){
-   refresh(!pending||!!board?.visibleCells);if(remoteMode)cgSync();return
+   refresh(!pending||!!board?.visibleCells);if(remoteMode)cgSync();jyLyrics.sync();return
   }
   if(active){exit();return}
   normalRender();launch.hidden=!!packet?.state.skirmish
@@ -2500,6 +3555,7 @@ let forgeMove,forgeLeave,hallEnter,hallStop,hallRefresh;const forgeRects=[
    Object.assign(slider,{type:'range',value:String(value),step:String(step),min:String(min),max:String(max)});slider.setAttribute('aria-label',label);
    slider.oninput=()=>{set(+slider.value);prevBeat=-999;text(caption,label+'　'+(+slider.value).toFixed(1)+'×')};n.append(caption,slider);row.append(n)
   }
+  choice('动态歌词',()=>{close();jyLyrics.open()});
   pref('镜头',zoom,.1,.65,1.75,n=>zoom=n);pref('走速',pace,.1,.5,1.7,n=>pace=n);content.append(row);
   if(vals(board.tokens).filter(can).length>1)choice('切换角色',()=>{
    pop('menu','选择角色');
@@ -2658,7 +3714,7 @@ $('saveF').onclick=save;
 
 const bar=el('div');bar.id='friends';document.body.append(bar);
 let badge=el('span'),invite=button('复制邀请',async()=>{try{await navigator.clipboard.writeText(link);invite.textContent='已复制';setTimeout(()=>invite.textContent='复制邀请',1800)}catch{prompt('发给朋友',link)}}),msg=el('span'),chat=button('发言',()=>{let text=prompt('发送给房间内所有人')?.trim().slice(0,120);if(text)host?say(me,text):connections[0]?.send({text})});
-bar.append(badge,invite,chat,button('离开',leave),msg);bar.hidden=true;
+const captions=button('歌词',jyLyrics.open);captions.id='jyParty';captions.hidden=true;bar.append(badge,invite,chat,captions,button('离开',leave),msg);bar.hidden=true;
 function say(who,text){let line=roomBoard.tokens[who].name+' · '+text;msg.textContent=line;broadcast({line})}
 function broadcast(data){for(let c of connections)if(c.open&&c.actor)c.send(data)}
 function sync(){badge.textContent=(live?'在线 · '+vals(roomBoard.tokens).length+' 人':'本地预览');if(started)hallRefresh();if(host)broadcast({tokens:roomBoard.tokens})}
@@ -2672,11 +3728,11 @@ function enterRoom(){
  let p=makeLocal(roomBoard.name,'');p.state.scenes={[roomBoard.id]:roomBoard};p.state.active=current=roomBoard.id;p.state.characters={};p.state.vars={};p.state.events={};p.state.skirmish=null;
  session={role:'player',token:'offline'};selected={kind:'tokens',id:me};packet={state:p.state,rev:1,me:{id:me,role:'player',name:roomBoard.tokens[me].name},members:[]};
  forgeMove=(x,y)=>{let ok=move(me,x,y);if(ok){if(!host)connections[0].send({x,y});sync()}return ok};
- hallEnter();sync();bar.hidden=false;invite.hidden=chat.hidden=!live;
+ jyLyrics.enter({online:!!live,host,send:broadcast});captions.hidden=false;hallEnter();sync();bar.hidden=false;invite.hidden=chat.hidden=!live;
 }
 function leave(){
  let peer=live;live=null;connections=[];peer?.destroy();bar.hidden=true;msg.textContent='';
- if(started){started=false;hallStop();forgeMove=null;packet=old.packet;session=old.session;current=old.current;selected=old.selected;if(packet)render()}
+ if(started){jyLyrics.leave();captions.hidden=true;started=false;hallStop();forgeMove=null;packet=old.packet;session=old.session;current=old.current;selected=old.selected;if(packet)render()}
  if(location.hash.startsWith('#party=')){window.history.replaceState(null,'',location.pathname+location.search);quick.textContent='一键联机'}
 }
 function fail(t){leave();alert(t)}
@@ -2697,7 +3753,8 @@ function launch(onlineRoom,join='',nickname='房主'){
  c.on('data',d=>{if(peer!==live)return;
  if(d.error)return fail(d.error);
  if(d.board&&!started){roomBoard=d.board;me=d.me;enterRoom()}
- else if(d.tokens&&started){roomBoard.tokens=d.tokens;sync()}
+ else if(d.jy&&started)jyLyrics.receive(d.jy);
+  else if(d.tokens&&started){roomBoard.tokens=d.tokens;sync()}
  else if(d.line)msg.textContent=d.line});
  c.on('close',()=>{if(peer===live)fail('房主已离线或连接中断')})
  });
@@ -2708,7 +3765,7 @@ function launch(onlineRoom,join='',nickname='房主'){
  if(peer!==live||!d)return;
  if(!c.actor){if(typeof d.name!=='string')return;
  if(connections.length>=11||!(c.actor=add(d.name.slice(0,16)||'旅人')))return c.send({error:'房间已满'});
- connections.push(c);c.send({board:roomBoard,me:c.actor});sync();return}
+ connections.push(c);c.send({board:roomBoard,me:c.actor});jyLyrics.sendState(c);sync();return}
  if(Date.now()-last<35){c.send({tokens:roomBoard.tokens});return}last=Date.now();
  if(typeof d.text==='string')say(c.actor,d.text.slice(0,120));
  else{move(c.actor,d.x,d.y);sync()}
@@ -2720,11 +3777,11 @@ forgeLeave=leave;
 $('walkF').onclick=()=>{if(save()){D.close();launch(false,'','旅人')}};
 $('hostF').onclick=()=>{if(save()){D.close();launch(true)}};
 let quick=button('一键联机',()=>{load();launch(true)},'tkSample'),make=button('地图工坊',edit,'tkSample');
-quick.id='partyStart';make.id='forgeOpen';$('hrDemo').before(quick,make);
+quick.id='partyStart';make.id='forgeOpen';$('hrDemo').before(quick,make);const radio=button('动态歌词',jyLyrics.open,'tkSample');radio.id='jyRadio';$('hrDemo').after(radio);
 $('hrLaunch').before(button('地图工坊',edit,'tkLaunch'));
 intro.querySelector('small').textContent='联机使用本机最近保存的地图 · 房主离开后房间关闭';
-intro.querySelector('.eyebrow').textContent='JIEYU   /   TRPG STUDIO     ·     0.9';
-document.title='界域 · 暮钟邮局 | TRPG Studio V0.9';
+intro.querySelector('.eyebrow').textContent='JIEYU   /   TRPG STUDIO     ·     0.10';
+document.title='界域 · 暮钟邮局 | TRPG Studio V0.10.0';
 let target=location.hash.match(/^#party=([a-z0-9-]{8,72})$/i);
 if(target){load();let join=()=>{let n=prompt('输入昵称加入联机地图','旅人');if(n?.trim())launch(true,target[1],n.trim().slice(0,16))};quick.textContent='加入朋友的房间';quick.onclick=()=>location.hash.startsWith('#party=')?join():(load(),launch(true));setTimeout(join,120)}
 })();
