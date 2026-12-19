@@ -2298,12 +2298,12 @@ function setStyle(v,save=true){
   }catch{}
   return out
  }
- const autoSong=el('input');autoSong.id='jyAutoSong';autoSong.type='checkbox';autoSong.style.cssText='width:16px;min-height:16px;margin:0';
+ const autoSong=el('input');autoSong.id='jyAutoSong';autoSong.type='checkbox';autoSong.checked=true;autoSong.style.cssText='width:16px;min-height:16px;margin:0';
  const autoLabel=el('label');autoLabel.style.cssText='display:flex;align-items:center;gap:6px;font-size:12px';
  autoLabel.append(autoSong,el('span','缺少时间轴时自动查词 · 仅向 LRCLIB 发送曲名和歌手'));
  $('jyFileInfo').before(autoLabel);
  $('jyPick').textContent='识别音乐 / 载入歌词';
- $('jyFileInfo').textContent='读取 MP3、FLAC 标签和内嵌歌词，也可同时选择音频与 LRC / YRC。';
+ $('jyFileInfo').textContent='选择音频：自动读取 MP3、FLAC 标签及内嵌歌词；缺少时间轴时默认在线查词（仅发送曲名和歌手）。可取消勾选，或同时选择音频与同名 LRC / YRC。';
 
 
  async function files(input,lib=false){
@@ -2327,7 +2327,7 @@ function setStyle(v,save=true){
    if(!/\.(lrc|txt|srt|vtt|yrc)$/i.test(f.name))continue;
    const text=await decode(f),name=baseName(f.name);
    if(/[._ -](zh(?:-cn)?|translation|trans|译文|翻译)$/i.test(name)&&!lib){translated=text;continue}
-   first??={name,text};putLibrary(name,'',text)
+   const entry={name,text};if(!first||song&&normalized(name)===normalized(baseName(song.name)))first=entry;putLibrary(name,'',text)
   }
   refreshList();
   let r=matchSong(title.value,artist.value);
@@ -2336,8 +2336,8 @@ function setStyle(v,save=true){
    if(!song&&!linked&&first&&!audioURL)title.value=first.name.slice(0,100);
    if(ticket!==searchSeq)return;const text=first?.text||(tags.lyrics&&jyNormalize(tags.lyrics))||(song&&r?.text)||(song?'':raw.value);
    if(song||first&&!audioURL&&!linked)songStyle();raw.value=text;tr.value=translated||'';
-   if(song&&!first&&!/\[\d+:\d+/.test(text)&&autoSong.checked){
-    if(!text)readDraft();
+   if(song&&!/\[\d+:\d+/.test(text)&&autoSong.checked){
+    readDraft();
     try{await search(true)}catch(e){if(ticket+1===searchSeq)say(text?'已载入内嵌文本，可点「纯文本转时间轴」':e.message+' · 可手动导入 LRC')}
     return
    }
@@ -2720,7 +2720,7 @@ function setStyle(v,save=true){
       $('jyFileInfo').textContent='房间音频 · '+initial.title;
      }
     }else{title.value='';artist.value='';fill('');setStyle(lyricStyle(read('jieyu-lx-style',jyDefaults)),false)}
-    showPage('song');open();say('保存后，事件触发时将把配乐文件和字幕发给房间玩家。')
+    showPage('song');open();say('选择音频即可识别曲名并查找歌词，也可同时导入同名 LRC。保存后随事件播放。');if(store.identify)$('jyFiles').click()
    })().catch(e=>{panel.onclose();toast(e.message)});
   })
  }
@@ -6689,9 +6689,9 @@ async function editCG(){
 async function editCombat(){
  const e=ensureEvent(),v=await jrEditBattle(e.battle,api());if(v){e.battle=v;mark();inspector()}
 }
-async function editMusic(target='event'){
+async function editMusic(target='event',identify=false){
  const item=target==='event'?ensureEvent():stage(),key=target==='event'?'score':'music';
- const s=await jyLyrics.editCue(item[key],{saveAsset,url:mediaURL,builtin:musicBox});
+ const s=await jyLyrics.editCue(item[key],{saveAsset,url:mediaURL,builtin:musicBox,identify});
  if(s){item[key]=s;if(target==='event'&&item.name.startsWith('新事件 '))item.name=s.title;mark();inspector()}
 }
 function previewEvent(e,solo){
@@ -6736,7 +6736,8 @@ function eventPanel(){
  if(tab==='score'){
   const b=stage();
   pane.append(para('导入音频和歌词后保存到事件。使用 Windows 跟随时，连接播放器并选择「分享本首字幕」，只同步歌词和进度。'),
-  btn(e.score?'编辑 · '+e.score.title:'为此事件配乐',()=>editMusic(),'jr-gold','jrScoreEdit'),
+  btn('识别音乐并载入歌词',()=>editMusic('event',true),'jr-gold','jrScoreIdentify'),
+  btn(e.score?'编辑 · '+e.score.title:'手动编辑配乐与字幕',()=>editMusic(),'','jrScoreEdit'),
   pack(btn('播放给全房',()=>{if(!e.score)throw Error('请先编排配乐');playScore(e.score)}),btn('停止',()=>playScore(null))),
   heading('场景背景音乐'),scenesList(),btn(b.music?'编辑 · '+b.music.title:'添加进场音乐',()=>editMusic('map'),'','jrSceneMusic'));
   if(b.music)pane.append(flag('循环播放',b.music.loop,v=>{b.music.loop=v;mark()}),btn('移除进场音乐',()=>{b.music=null;mark();inspector()}))
@@ -6775,7 +6776,7 @@ function inspector(){
  if(!editing){
   pane.append(ui('div','主持中 · '+(scene?.name||''),'jr-live'),pack(btn('编辑地图',()=>switchTab('map')),uploadBtn()),
    pack(btn('创建 CG',()=>switchTab('cut')),btn('配乐字幕',()=>switchTab('score')),btn('编辑战斗',()=>switchTab('fight'))),
-   btn('识别音乐并载入歌词',async()=>{switchTab('score');createEvent();inspector();await editMusic()},'jr-gold','jrIdentify'),
+   btn('识别音乐并载入歌词',async()=>{switchTab('score');createEvent();inspector();await editMusic('event',true)},'jr-gold','jrIdentify'),
    heading('切换全队场景'));
   for(let b of vals(liveScenes))pane.append(list(b.name,b.id===scene?.id?'当前':'进入',()=>{if(cut||encounter)return;which=project.active=b.id;runScene(b,true);saveLater();inspector()},b.id===scene?.id));
   pane.append(heading('现场触发'),para('玩家点击地图上的标记会自动靠近并调查。ST 也可点下方事件立即播放。'));
